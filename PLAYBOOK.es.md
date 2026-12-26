@@ -4,7 +4,7 @@ Guía: https://inematds.github.io/magnitude/guia/es/ · Quién lo hace: 🧠 tú
 
 ## 1. Qué vas a construir
 
-Un ordenador que ejecuta un modelo de IA grande y lo entrega a Claude Code, a Codex o a Hermes, con una copia de la configuración anterior para volver.
+Una computadora que ejecuta un modelo de IA grande y lo entrega a Claude Code, a Codex o a Hermes, con una copia de la configuración anterior para volver.
 
 El kit está en portugués.
 

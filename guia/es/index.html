@@ -619,13 +619,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="cx" data-caso="m6"><h5>DGX Spark de 128 GB</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:22.8%"></i><b>162</b></li><li><span>Mistral 95B</span><i style="--v:10.7%"></i><b>76</b></li><li><span>Qwen 180B</span><i style="--v:13.1%"></i><b>93</b></li><li><span>DeepSeek 552B</span><i style="--v:6.5%"></i><b>46</b></li></ul></div>
 </div>
 </div>
-<p class="mini">Tokens (trozos de palabra) por segundo. <b>Medición de los creadores de Magnitude, no nuestra</b>, leída el 26/12/2026 en <a href="https://magnitude.dev/benchmarks" target="_blank" rel="noopener">magnitude.dev/benchmarks</a>.</p>
+<p class="mini">Tokens (trozos de palabra) por segundo. <b>Medición de los creadores, no nuestra</b>, leída el 26/12/2026 en <a href="https://magnitude.dev/benchmarks" target="_blank" rel="noopener">magnitude.dev/benchmarks</a>.</p>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Encuentra la línea más parecida a tu equipo</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Ejecuta el lector del kit y explícame el resultado.”</p></div><div><h5>Aparece</h5><p><code>Máquina mais próxima:</code> (equipo más parecido) y, en cada modelo, la velocidad y <code>cabe</code> (hay espacio) o <code>faltam</code> (faltan) en el disco.</p></div><div><h5>Si algo sale mal</h5><p><code>Não há máquina parecida na tabela</code> (no hay equipo parecido): mira en la pregunta 2 qué recomienda el programa.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Ejecuta el lector del kit y explícame el resultado.”</p></div><div><h5>Aparece</h5><p><code>Máquina mais próxima:</code> (equipo más parecido) y, en cada modelo, la velocidad y <code>cabe</code> (hay espacio) o <code>faltam</code> (faltan).</p></div><div><h5>Si algo sale mal</h5><p><code>Não há máquina parecida</code> (no hay equipo parecido): mira en la pregunta 2 qué recomienda el programa.</p></div></li>
 </ol><div class="quiz"><h4>Comprueba si quedó claro</h4>
-<p>Bia tiene una RTX 3060 de 12 GB, 32 GB de RAM y 100 GB libres en el SSD. Ella quiere el Qwen 3.8 Flash Next, un modelo MoE de 66 GB. ¿Qué puede esperar?</p>
+<p>Bia tiene una RTX 3060 de 12 GB, 32 GB de RAM y 100 GB libres en el SSD. Quiere Qwen 3.8 Flash Next, un modelo MoE de 66 GB. ¿Qué puede esperar?</p>
 <div class="ops"><button type="button" data-q="Sí abre. Es MoE: lo que no cabe en la tarjeta ni en la RAM sale del SSD.">No abre de ninguna manera</button><button type="button" data-q="ok|Correcto. En un PC así, los creadores midieron 28 tokens por segundo. En el de la RTX 5090, 179.">Funciona, pero más lento</button><button type="button" data-q="No. Compara las dos en el cuadro: 28 contra 179.">Va igual que en la RTX 5090</button></div>
 <p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Más a fondo</h4>
 <details><summary>¿Cómo puede funcionar un modelo más grande que la tarjeta?</summary><p>Tiene que ser de tipo MoE: dividido en partes llamadas especialistas. Según el proyecto, solo cerca del 5% de ellas trabajan en cada token. La tarjeta guarda la base y los especialistas más usados. La RAM guarda los siguientes. El SSD guarda el resto. El programa prevé cuáles vendrán y los busca antes.</p></details>

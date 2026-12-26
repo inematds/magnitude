@@ -56,7 +56,7 @@ hermes --provider custom:magnitude --model MODEL_ID
 
 1. No Magnitude, abra **Connections** e clique em **Disconnect**.
 2. Feche e abra a ferramenta de novo.
-3. Veja se algo ficou diferente. Rode só a linha da ferramenta que você conectou. O comando só lê e não mostra o conteúdo:
+3. Veja se algo ficou diferente. Rode só a linha da ferramenta que você conectou. O comando só lê e não mostra o conteúdo. No Windows, troque `python3 kit/` por `py kit\` nesta seção:
 
 ```sh
 python3 kit/copia_config.py comparar claude-code

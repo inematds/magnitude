@@ -6,7 +6,7 @@
 
 ## Qué es
 
-Magnitude es un programa gratuito y abierto que ejecuta modelos de IA en tu ordenador, incluso cuando no caben en la tarjeta gráfica. Reparte el modelo entre la tarjeta, la memoria RAM y el SSD. Este kit en portugués te ayuda a saber qué esperar de tu máquina antes de descargar decenas de gigabytes. También te ayuda a instalar siguiendo una lista y a conectar el modelo con Claude Code, Codex o Hermes, con una copia para volver atrás. Necesitas un Mac, Windows o Linux de 64 bits y espacio en el disco.
+Magnitude es un programa gratuito y abierto que ejecuta modelos de IA en tu computadora, incluso cuando no caben en la tarjeta gráfica. Reparte el modelo entre la tarjeta, la memoria RAM y el SSD. Este kit en portugués te ayuda a saber qué esperar de tu máquina antes de descargar decenas de gigabytes. También te ayuda a instalar siguiendo una lista y a conectar el modelo con Claude Code, Codex o Hermes, con una copia para volver atrás. Necesitas un Mac, Windows o Linux de 64 bits y espacio en el disco.
 
 El kit está en portugués.
 
@@ -21,22 +21,22 @@ Este kit no es oficial. El programa está en [magnitudedev/magnitude](https://gi
 
 ## Pídeselo a tu IA
 
-Pega esto en Claude Code, en Codex o en otra IA que trabaje con los archivos de tu ordenador:
+Pega esto en Claude Code, en Codex o en otra IA que trabaje con los archivos de tu computadora:
 
 > Descarga el repositorio https://github.com/inematds/magnitude en una carpeta nueva y explícame en pocas frases qué hace. Después ejecuta el script kit/qual_maquina.py, que solo lee la memoria, la tarjeta y el disco, y muéstrame el resultado en lenguaje sencillo. No instales Magnitude ni descargues ningún modelo sin mi autorización.
 
 ## Cuánto cuesta
 
-La guía, el kit y Magnitude son gratuitos, y el modelo local no cobra por pregunta. Necesitas tener el ordenador, espacio en el disco e internet para descargar, y pagas la electricidad. Solo gasta tu plan lo que pidas a una IA por suscripción, como Claude Code o Codex. Sus precios están en los sitios oficiales.
+La guía, el kit y Magnitude son gratuitos, y el modelo local no cobra por pregunta. Necesitas tener la computadora, espacio en el disco e internet para descargar, y pagas la electricidad. Solo gasta tu plan lo que pidas a una IA por suscripción, como Claude Code o Codex. Sus precios están en los sitios oficiales.
 
 ## Qué incluye el kit
 
-Este kit sirve para que elijas, instales y conectes una IA grande en tu ordenador sin descargar en vano y sin perder tu configuración. Para eso, recibes:
+Este kit sirve para que elijas, instales y conectes una IA grande en tu computadora sin descargar en vano y sin perder tu configuración. Para eso, recibes:
 
 **Las piezas principales**
 
 - **[Lector de tu máquina](kit/qual_maquina.py)**: mira la RAM, la tarjeta y el disco y muestra la línea más parecida de la tabla. Avisa cuando no hay ninguna máquina parecida.
-- **[Tabla de máquinas y modelos](kit/TABELA.md)** (en portugués): 7 ordenadores y 4 modelos, con fecha, versión y quién midió.
+- **[Tabla de máquinas y modelos](kit/TABELA.md)** (en portugués): 7 computadoras y 4 modelos, con fecha, versión y quién midió.
 - **[Guía de conexión](kit/CONECTAR.md)** (en portugués): qué cambia en Claude Code, Codex y Hermes, la copia previa y cómo volver atrás.
 - **[Copia y restauración de la configuración](kit/copia_config.py)**: guarda los archivos antes de conectar, muestra qué cambió y lo recupera sin borrar nada.
 - **Listas para [Mac](kit/checklists/mac.md) (en portugués), [Windows](kit/checklists/windows.md) (en portugués) y [Linux](kit/checklists/linux.md) (en portugués)**: qué revisar antes, la instalación, el primer uso y cómo quitarlo.
@@ -70,7 +70,7 @@ cd magnitude
 python3 kit/qual_maquina.py
 ```
 
-Simular otro ordenador (valores en GB):
+Simular otra computadora (valores en GB):
 
 ```sh
 python3 kit/qual_maquina.py --vram 12 --ram 32 --disco 300
