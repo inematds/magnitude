@@ -40,3 +40,12 @@ Vista em vídeo, não medida por nós: MacBook Pro M2 Pro de 16 GB com Qwen4 35B
 - Que nós testamos o Magnitude.
 - Que roda qualquer modelo, em qualquer computador, ou sem perder velocidade.
 - Que a estimativa do aplicativo é velocidade medida.
+
+## Qwen 4 35B, Qwen 3.8 27B e Qwen 3.6 35B (tabela do guia, lida em 26/12/2026)
+
+- Não existe Qwen 3.8 de 35B nem Qwen 4 de 27B publicados. O 35B anterior é o Qwen 3.6.
+- Notas do Qwen 4 e do 3.8: [gráfico da ficha do Qwen 4](https://huggingface.co/Qwen/Qwen4-35B-A3B). Terminal Bench 4.1, FrontierCode-AA e AutomationBench-AA foram medidos pela Artificial Analysis e citados pela Qwen.
+- Notas do 3.6 (NL2Repo 29,4 e GPQA 86,0): [ficha do 3.6](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), outra rodada de testes. Comparação aproximada.
+- Artificial Analysis: 25 a 20 no lançamento ([The Decoder](https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/)). Em 26/12 a [página](https://artificialanalysis.ai/models/qwen4-35b-a3b) mostra 24 para o Qwen 4 e o considera lento por tarefa.
+- [Página de modelos do Magnitude](https://magnitude.dev/models): Qwen 4 43%, 3.8 27B 44% (denso), 3.6 35B 29%.
+- Tamanhos: Ollama, `qwen4:35b-a3b` 37 GB, `qwen3.8:27b` 18 GB, `qwen3.6:35b-a3b` 23 GB. Nada foi medido por nós.
