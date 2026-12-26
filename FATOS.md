@@ -48,4 +48,5 @@ Vista em vídeo, não medida por nós: MacBook Pro M2 Pro de 16 GB com Qwen4 35B
 - Notas do 3.6 (NL2Repo 29,4 e GPQA 86,0): [ficha do 3.6](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), outra rodada de testes. Comparação aproximada.
 - Artificial Analysis: 25 a 20 no lançamento ([The Decoder](https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/)). Em 26/12 a [página](https://artificialanalysis.ai/models/qwen4-35b-a3b) mostra 24 para o Qwen 4 e o considera lento por tarefa.
 - [Página de modelos do Magnitude](https://magnitude.dev/models): Qwen 4 43%, 3.8 27B 44% (denso), 3.6 35B 29%.
+- [Plotly, DataAnalyticsBench](https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/), 43 tarefas de análise de dados, uma rodada por modelo, em serviço on-line: Qwen 4 34 de 43, mediana de 15 s por pergunta; 3.8 27B 38 de 43, mediana de 53 s; sem dado do 3.6. Ao repetir o teste com outros modelos, a Plotly viu notas mudarem até 3 pontos; não repetiu com estes dois.
 - Tamanhos: Ollama, `qwen4:35b-a3b` 37 GB, `qwen3.8:27b` 18 GB, `qwen3.6:35b-a3b` 23 GB. Nada foi medido por nós.
