@@ -36,6 +36,7 @@ Este kit serve para você escolher, instalar e ligar uma IA grande no seu comput
 - **[Leitor da sua máquina](kit/qual_maquina.py)**: vê RAM, placa e disco e mostra a linha mais próxima da tabela. Avisa quando não há máquina parecida.
 - **[Tabela de máquinas e modelos](kit/TABELA.md)**: 7 computadores e 4 modelos, com data, versão e quem mediu.
 - **[Guia de conexão](kit/CONECTAR.md)**: o que muda no Claude Code, no Codex e no Hermes, a cópia antes e como voltar.
+- **[Cópia e volta da configuração](kit/copia_config.py)**: guarda os arquivos antes de conectar, mostra o que mudou e traz de volta sem apagar nada.
 - **Listas para [Mac](kit/checklists/mac.md), [Windows](kit/checklists/windows.md) e [Linux](kit/checklists/linux.md)**: o que conferir antes, a instalação, o primeiro uso e como tirar.
 
 **O que vem junto**
@@ -43,7 +44,7 @@ Este kit serve para você escolher, instalar e ligar uma IA grande no seu comput
 - **[15 dicas](kit/DICAS.md)**: bits, disco, estimativa, licença do modelo e outras pegadinhas.
 - **[Playbook](PLAYBOOK.md)**: o caminho inteiro, da pasta vazia à ferramenta ligada.
 - **[Ficha de fatos](FATOS.md)**: cada número com a fonte e a data.
-- **[Testes do leitor](kit/testes/test_qual_maquina.py)**: as 7 máquinas, o disco curto e valores inválidos.
+- **[Testes automáticos](kit/testes)**: as 7 máquinas, placas antigas, valores inválidos e a volta da configuração.
 
 ---
 
@@ -54,8 +55,8 @@ Este kit serve para você escolher, instalar e ligar uma IA grande no seu comput
 3. 🧠 **Instalar:** baixe em [magnitude.dev/download](https://magnitude.dev/download) e siga a [lista do seu sistema](kit/checklists).
 4. ⚙️ **Baixar e testar:** o Magnitude recomenda modelos. Escolha um, clique em **Download** e faça uma pergunta em **Chat**.
 5. 🧠 **Medir:** veja a velocidade real em **Settings → Usage**.
-6. 🧠 **Copiar a configuração e conectar:** siga o [CONECTAR.md](kit/CONECTAR.md).
-7. 🧠 **Voltar, se quiser:** **Disconnect**, reabrir a ferramenta e comparar com a cópia.
+6. ⚙️ 🧠 **Copiar a configuração e conectar:** `python3 kit/copia_config.py guardar claude-code` (ou `codex`, `hermes`) e depois o [CONECTAR.md](kit/CONECTAR.md).
+7. 🧠 **Voltar, se quiser:** **Disconnect**, reabrir a ferramenta e `python3 kit/copia_config.py comparar claude-code`. Se preciso, `voltar` no lugar de `comparar`.
 
 ## Instalação técnica
 
@@ -80,7 +81,7 @@ python3 kit/qual_maquina.py --tipo mac --ram 48 --chip "M4 Pro"
 | 2 | não há máquina parecida na tabela |
 | 1 | valor inválido ou RAM ilegível |
 
-O leitor detecta placas NVIDIA (pelo `nvidia-smi`), Mac e DGX Spark. Placa AMD ou Intel não é detectada, e a tabela dos criadores não tem linha para elas.
+O leitor detecta placas NVIDIA (pelo `nvidia-smi`), Mac e DGX Spark. NVIDIA anterior à RTX 30 sai sem número. Placa AMD ou Intel não é detectada, e a tabela dos criadores não tem linha para elas.
 
 Rodar os testes:
 
@@ -88,7 +89,7 @@ Rodar os testes:
 python3 -m unittest discover -s kit/testes
 ```
 
-São 15 testes. Em 26/12/2026 passaram em Linux ARM64. No Mac e no Windows o leitor ainda não foi testado.
+São 21 testes. Em 26/12/2026 passaram em Linux ARM64. No Mac e no Windows os scripts ainda não foram testados.
 
 ## Veja também
 

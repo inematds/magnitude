@@ -15,25 +15,22 @@ No aplicativo: **Connections → a sua ferramenta → Connect**. Escolha um mode
 
 ## 1. Faça a cópia antes
 
-A documentação não fala em cópia automática. Copie você mesmo, com a ferramenta fechada. Se o arquivo não existir, não há o que copiar: anote isso.
-
-Mac e Linux (rode só a linha da sua ferramenta):
+A documentação não fala em cópia automática. O kit traz um script para isso. Feche a ferramenta e rode a linha dela:
 
 ```sh
-cp ~/.claude/settings.json ~/.claude/settings.json.antes-do-magnitude
-cp ~/.codex/config.toml ~/.codex/config.toml.antes-do-magnitude
-cp ~/.hermes/config.yaml ~/.hermes/config.yaml.antes-do-magnitude
+python3 kit/copia_config.py guardar claude-code
+python3 kit/copia_config.py guardar codex
+python3 kit/copia_config.py guardar hermes
 ```
 
-Windows (PowerShell):
+No Windows, use `py kit\copia_config.py guardar claude-code`.
 
-```powershell
-Copy-Item "$HOME\.claude\settings.json" "$HOME\.claude\settings.json.antes-do-magnitude"
-Copy-Item "$HOME\.codex\config.toml" "$HOME\.codex\config.toml.antes-do-magnitude"
-Copy-Item "$env:LOCALAPPDATA\hermes\config.yaml" "$env:LOCALAPPDATA\hermes\config.yaml.antes-do-magnitude"
-```
+- Ele copia todos os arquivos da tabela acima para a pasta `antes-do-magnitude`, ao lado da configuração.
+- Se um arquivo não existia, ele anota. Assim a volta também fica certa.
+- Se você usa outra pasta (`CLAUDE_CONFIG_DIR`, `CODEX_HOME` ou `HERMES_HOME`), ele procura nela.
+- Se já houver uma cópia, ele para e não mexe nela.
 
-Esses arquivos podem guardar chaves. Não envie a cópia para ninguém nem para um repositório.
+A cópia pode ter chaves. Não a envie para ninguém nem para um repositório.
 
 ## 2. Conecte
 
@@ -59,14 +56,19 @@ hermes --provider custom:magnitude --model MODEL_ID
 
 1. No Magnitude, abra **Connections** e clique em **Disconnect**.
 2. Feche e abra a ferramenta de novo.
-3. Compare o arquivo com a sua cópia. Se algo ficou diferente, traga a cópia de volta. Exemplo com o Claude Code:
+3. Veja se algo ficou diferente. Este comando só lê e não mostra o conteúdo:
 
 ```sh
-diff ~/.claude/settings.json ~/.claude/settings.json.antes-do-magnitude
-cp ~/.claude/settings.json.antes-do-magnitude ~/.claude/settings.json
+python3 kit/copia_config.py comparar claude-code
 ```
 
-Mudou outra configuração depois da cópia? Então corrija à mão, para não perder a mudança.
+4. Ficou diferente e a ferramenta não funciona? Traga a cópia de volta:
+
+```sh
+python3 kit/copia_config.py voltar claude-code
+```
+
+O que estava no lugar vai para uma pasta `depois-do-magnitude-…`. Nada é apagado. Se você mudou outra configuração depois da cópia, ela estará nessa pasta.
 
 ## Se der errado
 

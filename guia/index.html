@@ -603,7 +603,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">O que o meu computador roda?</h3>
-<p class="resposta">O Magnitude divide o modelo em três andares: <b>placa de vídeo, memória RAM e SSD</b>. Quanto mais coisa cabe nos andares de cima, mais rápido ele responde.</p>
+<p class="resposta">O Magnitude divide o modelo em três andares: <b>placa de vídeo, memória RAM e SSD</b>. Isso vale para modelos MoE, feitos de partes que não trabalham todas ao mesmo tempo. Quanto mais cabe em cima, mais rápido.</p>
 </div><figure><img alt="Três andares de vidro com placa de vídeo, memória e SSD, ligados por cubos de luz azul" height="505" loading="lazy" src="assets/parte-1.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>Escolha uma máquina e veja a velocidade</h4>
@@ -624,8 +624,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <ol class="faz">
 <li><div><h5>Você pede à IA</h5><p>“Rode o leitor do kit e me explique o resultado.”</p></div><div><h5>Aparece</h5><p><code>Máquina mais próxima:</code> e, em cada modelo, a velocidade e <code>cabe</code> ou <code>faltam</code> no disco.</p></div><div><h5>Se der errado</h5><p><code>Não há máquina parecida na tabela</code>: veja na pergunta 2 o que o aplicativo recomenda.</p></div></li>
 </ol><div class="quiz"><h4>Confira se ficou claro</h4>
-<p>Bia tem uma placa de 12 GB e 32 GB de RAM. Ela quer um modelo de 66 GB. O que esperar?</p>
-<div class="ops"><button type="button" data-q="Abre, se for do tipo MoE. O que não cabe na placa e na RAM vem do SSD.">Não abre de jeito nenhum</button><button type="button" data-q="ok|Certo. Os criadores mediram 28 tokens por segundo nessa configuração, com o Qwen 3.8 Flash Next.">Roda, mais devagar do que se coubesse na placa</button><button type="button" data-q="Não. Compare a RTX 3060 com a RTX 5090 no quadro: 28 contra 179.">Roda igual a uma placa grande</button></div>
+<p>Bia tem uma RTX 3060 de 12 GB, 32 GB de RAM e disco livre. Ela quer o Qwen 3.8 Flash Next, um modelo MoE de 66 GB. O que esperar?</p>
+<div class="ops"><button type="button" data-q="Abre. Ele é MoE: o que não cabe na placa e na RAM vem do SSD.">Não abre de jeito nenhum</button><button type="button" data-q="ok|Certo. Os criadores mediram 28 tokens por segundo nessa máquina. Numa RTX 5090, 179.">Roda, só que mais devagar</button><button type="button" data-q="Não. Compare as duas no quadro: 28 contra 179.">Roda igual à RTX 5090</button></div>
 <p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Como um modelo maior que a placa consegue rodar?</summary><p>Ele precisa ser do tipo MoE: dividido em partes chamadas especialistas. Segundo o projeto, só cerca de 5% delas trabalham a cada token. A placa guarda a base e os especialistas mais usados. A RAM guarda os seguintes. O SSD guarda o resto. O programa prevê quais virão e busca antes.</p></details>
 <details><summary>E se o modelo não for desse tipo?</summary><p>Modelo denso usa todas as partes o tempo todo e não roda em andares. Ele precisa caber na memória da placa, ou na do Mac.</p></details>
@@ -639,7 +639,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">Como instalo e escolho o modelo?</h3>
-<p class="resposta">Você instala um aplicativo, ele lê o seu computador e <b>recomenda até três modelos</b>. Antes de baixar, olhe duas coisas: o tamanho e quantos bits.</p>
+<p class="resposta">Você instala um aplicativo, ele lê o seu computador e <b>recomenda até três modelos</b>. Antes de baixar, olhe o tamanho e os bits: quanto menos bits, mais comprimido o modelo.</p>
 </div><figure><img alt="Notebook e computador com três blocos de cristal verde, do menor ao maior" height="505" loading="lazy" src="assets/parte-2.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>Mude os bits e veja o tamanho e a velocidade</h4>
@@ -650,21 +650,21 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="cx" data-caso="b4"><h5>61,9 GB · estimativa de 81 tok/s</h5><p>O mais perto do original. Foi a recomendação do aplicativo ali.</p></div>
 </div>
 </div>
-<p class="mini">Mistral 5 Nano 95B numa demonstração, num PC com 31 GB de placa e <b>96 GB de RAM</b>, bem acima do comum. São estimativas do aplicativo, não medições.</p>
+<p class="mini">Mistral 5 Nano 95B, num PC com 31 GB de placa e <b>96 GB de RAM</b>, bem acima do comum. Estimativas do aplicativo.</p>
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">Instale, baixe um modelo e meça</h4></div>
 <ol class="faz">
-<li><div><h5>Você baixa</h5><p>O instalador para Mac, Windows ou Linux em <a href="https://magnitude.dev/download" target="_blank" rel="noopener">magnitude.dev/download</a>.</p></div><div><h5>Aparece</h5><p>Ao abrir, ele lê a máquina e mostra os modelos recomendados.</p></div><div><h5>Se der errado</h5><p>Não achou a placa? Atualize o driver dela e siga a <a href="https://github.com/inematds/magnitude/blob/main/kit/checklists" target="_blank" rel="noopener">lista do seu sistema</a>.</p></div></li>
+<li><div><h5>Você baixa</h5><p>O instalador para Mac, Windows ou Linux em <a href="https://magnitude.dev/download" target="_blank" rel="noopener">magnitude.dev/download</a>.</p></div><div><h5>Aparece</h5><p>Ao abrir, ele lê a máquina e mostra os modelos recomendados.</p></div><div><h5>Se der errado</h5><p>Não achou a placa? Atualize o driver e veja a <a href="https://github.com/inematds/magnitude/blob/main/kit/checklists" target="_blank" rel="noopener">lista do seu sistema</a>.</p></div></li>
 <li><div><h5>Você escolhe</h5><p>Um modelo recomendado e clica em <b>Download</b>.</p></div><div><h5>Aparece</h5><p>O modelo carrega e o <b>Chat</b> abre.</p></div><div><h5>Se der errado</h5><p>O download falhou? Confira a internet e o espaço no disco, e clique em <b>Retry</b>.</p></div></li>
 <li><div><h5>Você mede</h5><p>Faça uma pergunta e abra <b>Settings → Usage</b>.</p></div><div><h5>Aparece</h5><p>A velocidade real, para comparar com a estimativa “Est.”.</p></div><div><h5>Se der errado</h5><p>Lento? Tente menos bits e feche outros programas.</p></div></li>
-</ol><h4 class="faca-t">Três modelos no mesmo pedido: uma torre em 3D</h4><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Modelo</th><th>Tipo</th><th>Nota dos criadores</th><th>O que saiu na demonstração</th></tr></thead><tbody><tr><th>Mistral 5 Nano 95B</th><td data-c="Tipo">MoE</td><td data-c="Nota dos criadores">62%</td><td data-c="O que saiu na demonstração">torre detalhada, em 23 minutos</td></tr><tr><th>Qwen4 35B</th><td data-c="Tipo">MoE</td><td data-c="Nota dos criadores">43%</td><td data-c="O que saiu na demonstração">torre boa, feita de blocos</td></tr><tr><th>Muse Glimmer 1.5</th><td data-c="Tipo">denso, sem andares</td><td data-c="Nota dos criadores">60%</td><td data-c="O que saiu na demonstração">menos detalhada, na opinião de quem testou</td></tr></tbody></table></div><div class="quiz"><h4>Confira se ficou claro</h4>
+</ol><h4 class="faca-t">Três modelos no mesmo pedido: uma torre em 3D</h4><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Modelo</th><th>Tipo</th><th>Nota dos criadores</th><th>O que saiu na demonstração</th></tr></thead><tbody><tr><th>Mistral 5 Nano 95B</th><td data-c="Tipo">MoE</td><td data-c="Nota dos criadores">62%</td><td data-c="O que saiu na demonstração">torre detalhada, em 23 minutos, a cerca de 70 tok/s</td></tr><tr><th>Qwen4 35B</th><td data-c="Tipo">MoE</td><td data-c="Nota dos criadores">43%</td><td data-c="O que saiu na demonstração">torre boa, feita de blocos</td></tr><tr><th>Muse Glimmer 1.5</th><td data-c="Tipo">denso, sem andares</td><td data-c="Nota dos criadores">60%</td><td data-c="O que saiu na demonstração">menos detalhada, na opinião de quem testou</td></tr></tbody></table></div><div class="quiz"><h4>Confira se ficou claro</h4>
 <p>O aplicativo mostra “Est. 81 tok/s”. O que isso quer dizer?</p>
-<div class="ops"><button type="button" data-q="Ainda não. É uma conta feita antes do download.">Foi medido no meu computador com esse modelo</button><button type="button" data-q="ok|Certo. A velocidade real aparece em Settings → Usage, depois que você usa.">É uma estimativa: preciso conferir depois</button><button type="button" data-q="Nenhum número ali é garantia. A própria documentação chama de estimativa.">É a velocidade garantida</button></div>
+<div class="ops"><button type="button" data-q="ok|Certo. A velocidade real aparece em Settings → Usage, depois que você usa.">É só uma estimativa</button><button type="button" data-q="Ainda não. É uma conta feita antes do download.">Foi medido no meu PC</button><button type="button" data-q="Não. A própria documentação chama de estimativa.">É a velocidade garantida</button></div>
 <p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Mais fundo</h4>
 <details><summary>Os três tamanhos lado a lado</summary><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Mistral 5 Nano 95B</th><th>Download</th><th>Estimativa do aplicativo</th></tr></thead><tbody><tr><th>2 bits</th><td data-c="Download">33,1 GB</td><td data-c="Estimativa do aplicativo">180 tok/s</td></tr><tr><th>3 bits</th><td data-c="Download">44,3 GB</td><td data-c="Estimativa do aplicativo">116 tok/s</td></tr><tr><th>4 bits</th><td data-c="Download">61,9 GB</td><td data-c="Estimativa do aplicativo">81 tok/s</td></tr></tbody></table></div></details>
 <details><summary>O que quer dizer a nota em porcentagem?</summary><p>A página de modelos do Magnitude compara cada modelo com o melhor do momento, que vale 100%. A base é o índice da Epoch AI. Quando a Epoch não avaliou o modelo, os criadores estimam. A comparação direta com o Claude Sonnet 5.5, que circula em vídeos, não está confirmada.</p></details>
-<details><summary>Dá para usar num notebook simples?</summary><p>Numa demonstração, um MacBook Pro com 16 GB recebeu a sugestão do Qwen4 35B em 2 bits: download de 36,8 GB e estimativa de 22 tokens por segundo, lendo do SSD. Ele fez um jogo da cobrinha que funcionou. No PC com 96 GB de RAM, o Mistral fez a cobrinha em 3D.</p></details>
-<details><summary>Já tenho modelos baixados. Preciso baixar de novo?</summary><p>Não. O Magnitude acha arquivos GGUF do LM Studio, do Ollama, do llama.cpp e do Hugging Face, e usa no lugar onde estão, sem copiar.</p></details>
+<details><summary>Dá para usar num notebook simples?</summary><p>Numa demonstração, um MacBook Pro com 16 GB recebeu a sugestão do Qwen4 35B em 2 bits: download de 36,8 GB e estimativa de 22 tokens por segundo, lendo do SSD. Ele fez um jogo da cobrinha que funcionou. No PC com 96 GB de RAM, o Mistral fez a cobrinha em 3D.</p><p>Ali apareceu uma diferença útil. No Chat, a IA entregou o código para a pessoa copiar e salvar. Ligada ao Hermes, uma ferramenta que mexe em arquivos, ela mesma montou a torre.</p></details>
+<details><summary>Já tenho modelos baixados. Preciso baixar de novo?</summary><p>Não. O Magnitude acha arquivos GGUF, um formato comum de modelo, do LM Studio, do Ollama, do llama.cpp e do Hugging Face, e usa no lugar onde estão, sem copiar.</p></details>
 <details><summary>Posso buscar outros modelos?</summary><p>Pode. Em <b>Explore models</b> você busca no Hugging Face, um site que reúne modelos. Só aparecem famílias que o programa roda. A lista inclui versões modificadas por outras pessoas. A licença e o uso de cada modelo são responsabilidade de quem baixa.</p></details>
 </div><p class="analogia"><b>Como no dia a dia:</b> foto em alta ocupa mais espaço, e a comprimida abre mais rápido. Menos bits é comprimir o modelo.</p>
 <p class="guarde"><span>Guarde isto</span> Olhe o tamanho antes de baixar e a velocidade real depois.</p>
@@ -690,12 +690,12 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div><div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">Conecte com uma cópia guardada</h4></div>
 <ol class="faz">
-<li><div><h5>Você pede à IA</h5><p>“Faça a cópia da configuração antes de conectar, como está no kit.”</p></div><div><h5>Aparece</h5><p>Um arquivo com o final <code>.antes-do-magnitude</code>.</p></div><div><h5>Se der errado</h5><p>O arquivo não existe? Então não há o que copiar. Peça à IA para anotar isso.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Faça a cópia da configuração antes de conectar, como está no kit.”</p></div><div><h5>Aparece</h5><p><code>Cópia guardada em</code> e o nome da pasta.</p></div><div><h5>Se der errado</h5><p><code>Já existe uma cópia</code>: ele não mexe nela. Peça à IA para explicar.</p></div></li>
 <li><div><h5>Você clica</h5><p><b>Connections</b>, a sua ferramenta, <b>Connect</b>. Escolha o modelo e copie o comando.</p></div><div><h5>Aparece</h5><p>Um comando pronto, para colar no terminal, na pasta do projeto.</p></div><div><h5>Se der errado</h5><p>A ferramenta não vê o modelo? Use <b>Refresh connection</b> e abra de novo.</p></div></li>
 <li><div><h5>Você volta</h5><p>Clique em <b>Disconnect</b> e reabra a ferramenta.</p></div><div><h5>Aparece</h5><p>Ela volta a funcionar sem o Magnitude.</p></div><div><h5>Se der errado</h5><p>Algo ficou diferente? Peça à IA para comparar com a cópia e trazer de volta.</p></div></li>
 </ol><div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Leo ligou o Claude Code ao Magnitude e depois fechou o Magnitude. O Claude Code parou. O que ele faz?</p>
-<div class="ops"><button type="button" data-q="A conta dele não tem problema. O caminho até ela é que passa pelo Magnitude.">Paga outra assinatura</button><button type="button" data-q="Não precisa. A configuração aponta para um programa que está fechado.">Reinstala o Claude Code</button><button type="button" data-q="ok|Certo. Enquanto está conectado, tudo passa pelo Magnitude.">Abre o Magnitude, ou desconecta e reabre o Claude Code</button></div>
+<div class="ops"><button type="button" data-q="A conta dele não tem problema. O caminho até ela é que passa pelo Magnitude.">Paga outra assinatura</button><button type="button" data-q="Não precisa. A configuração aponta para um programa que está fechado.">Reinstala o Claude Code</button><button type="button" data-q="ok|Certo. Enquanto está conectado, tudo passa por ele. A outra saída é desconectar e reabrir o Claude Code.">Abre o Magnitude</button></div>
 <p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Mais fundo</h4>
 <details><summary>O que muda em cada ferramenta?</summary><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Ferramenta</th><th>O que o Connect muda</th><th>Precisa do Magnitude aberto?</th></tr></thead><tbody><tr><th>Claude Code</th><td data-c="O que o Connect muda">a configuração geral dele</td><td data-c="Precisa do Magnitude aberto?">sim, para tudo</td></tr><tr><th>Codex</th><td data-c="O que o Connect muda">a configuração geral e uma lista de modelos</td><td data-c="Precisa do Magnitude aberto?">sim, para tudo</td></tr><tr><th>Hermes</th><td data-c="O que o Connect muda">acrescenta um provedor</td><td data-c="Precisa do Magnitude aberto?">só para o modelo local</td></tr></tbody></table></div><p>Os nomes dos arquivos e os comandos estão no <a href="https://github.com/inematds/magnitude/blob/main/kit/CONECTAR.md" target="_blank" rel="noopener">guia de conexão do kit</a>.</p></details>
 <details><summary>Quais outras ferramentas conectam?</summary><p>Pi, OpenCode, OpenClaw, Oh My Pi e Cline também têm o botão. As outras podem usar a API compatível com a da OpenAI, um endereço no seu computador que recebe os pedidos.</p></details>
@@ -725,9 +725,9 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><h5>Você pede à IA</h5><p>“Me ajude a comparar os dois com o mesmo modelo e as mesmas três perguntas.”</p></div><div><h5>Aparece</h5><p>Uma ficha com velocidade, memória livre e qualidade das respostas.</p></div><div><h5>Se der errado</h5><p>Não rode os dois juntos: um tira memória do outro.</p></div></li>
 </ol><div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Um teste mostrou o Magnitude mais rápido num mini PC. O que isso prova para o seu computador?</p>
-<div class="ops"><button type="button" data-q="Outra placa e outra versão podem mudar o resultado.">Que ele será mais rápido no meu também</button><button type="button" data-q="ok|Certo. Foi uma máquina, um modelo e duas rodadas.">Pouco: é um indício, e vale testar no meu</button><button type="button" data-q="Não. Ele rodou o mesmo modelo e usou menos memória da placa.">Que o Strata não presta</button></div>
+<div class="ops"><button type="button" data-q="ok|Certo. Foi uma máquina, um modelo e duas rodadas. Vale testar na sua.">Pouco: é um indício</button><button type="button" data-q="Outra placa e outra versão podem mudar o resultado.">Será mais rápido no meu</button><button type="button" data-q="Não. Ele rodou o mesmo modelo e usou menos memória da placa.">O Strata não presta</button></div>
 <p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Mais fundo</h4>
-<details><summary>Como foi esse teste?</summary><p>Uma pessoa sem ligação declarada com os projetos publicou em 23/12/2026. Usou um mini PC com placa integrada Radeon 890M e 64 GB de RAM, o Qwen4 35B em 3 bits, Magnitude 0.3.28 e Strata 0.2.40. A decodificação especulativa, que adianta palavras, estava desligada nos dois. O tempo total foi de 113,6 a 116,6 segundos contra 123,9 a 128,1.</p></details>
+<details><summary>Como foi esse teste?</summary><p>Foi publicado em 23/12/2026 no <a href="https://dev.to/mouseannoying/running-a-35b-llm-on-a-mini-pc-part-two-introducing-strata-589k" target="_blank" rel="noopener">dev.to</a>, por uma pessoa que usa os dois. Ela usou um mini PC com placa integrada Radeon 890M e 64 GB de RAM, o Qwen4 35B em 3 bits, Magnitude 0.3.28 e Strata 0.2.40. A decodificação especulativa, que adianta palavras, estava desligada nos dois. O tempo total foi de 113,6 a 116,6 segundos contra 123,9 a 128,1.</p></details>
 <details><summary>Há resultado contrário?</summary><p>Há, contra outro programa. Na versão 0.3.1, uma pessoa com RTX 5080 mediu 25,6 tokens por segundo no Magnitude e 79,5 no Ollama, com o mesmo arquivo. O <a href="https://github.com/magnitudedev/magnitude/issues/269" target="_blank" rel="noopener">relato</a> foi fechado. O programa mudou muito desde então.</p></details>
 <details><summary>Onde aprendo o Strata?</summary><p>No nosso <a href="https://inematds.github.io/strata-no-seu-pc/guia/" target="_blank" rel="noopener">guia Strata no Seu PC</a>, também grátis.</p></details>
 </div><p class="analogia"><b>Como no dia a dia:</b> dois carros com o mesmo consumo na propaganda gastam diferente no seu trajeto. Só o seu trajeto decide.</p>
@@ -780,7 +780,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="bloco"><h3>Você precisa de</h3><ul class="lista sim">
 <li><div><strong>Mac, Windows ou Linux de 64 bits.</strong><span>macOS 15 ou mais novo, Windows 10 versão 1809 ou mais nova, ou um Linux recente, como o Ubuntu 22.04.</span></div></li>
 <li><div><strong>Espaço no disco.</strong><span>De 33 GB a 258 GB por modelo da tabela. Os menores da lista oficial começam em 1 GB.</span></div></li>
-<li><div><strong>Python 3.8 ou mais novo, só para o leitor.</strong><span>É a linguagem do script. Sua IA ajuda a instalar, com o seu sim.</span></div></li>
+<li><div><strong>Python 3.8 ou mais novo, só para os scripts do kit.</strong><span>É a linguagem deles. Sua IA ajuda a instalar, com o seu sim.</span></div></li>
 </ul></div>
 <div class="bloco"><h3>O kit não promete</h3><ul class="lista">
 <li><div><strong>A velocidade da tabela no seu computador.</strong><span>Outra placa, outro SSD e outra conversa mudam o número.</span></div></li>
@@ -799,13 +799,14 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/qual_maquina.py" target="_blank" rel="noopener">Leitor da sua máquina</a></strong><span>vê RAM, placa e disco e mostra a linha mais próxima da tabela. Avisa quando não há máquina parecida.</span></div></li>
 <li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/TABELA.md" target="_blank" rel="noopener">Tabela de máquinas e modelos</a></strong><span>7 computadores e 4 modelos, com data, versão e quem mediu.</span></div></li>
 <li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/CONECTAR.md" target="_blank" rel="noopener">Guia de conexão</a></strong><span>o que muda no Claude Code, no Codex e no Hermes, a cópia antes e como voltar.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/copia_config.py" target="_blank" rel="noopener">Cópia e volta da configuração</a></strong><span>guarda os arquivos antes de conectar, mostra o que mudou e traz de volta sem apagar nada.</span></div></li>
 <li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/checklists" target="_blank" rel="noopener">Listas para Mac, Windows e Linux</a></strong><span>o que conferir antes, a instalação, o primeiro uso e como tirar.</span></div></li>
 </ul></div>
 <div class="bloco"><h3>O que vem junto</h3><ul class="lista sim">
 <li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/DICAS.md" target="_blank" rel="noopener">15 dicas</a></strong><span>bits, disco, estimativa, licença do modelo e outras pegadinhas.</span></div></li>
 <li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Playbook</a></strong><span>o caminho inteiro, da pasta vazia à ferramenta ligada, com o que conferir em cada passo.</span></div></li>
 <li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/FATOS.md" target="_blank" rel="noopener">Ficha de fatos</a></strong><span>cada número com a fonte e a data.</span></div></li>
-<li><div><strong>Testes do leitor</strong><span>conferem as 7 máquinas, o disco curto e valores inválidos.</span></div></li>
+<li><div><strong>Testes automáticos</strong><span>conferem as 7 máquinas, placas antigas, valores inválidos e a volta da configuração.</span></div></li>
 </ul></div>
 </div>
 </div></section>
@@ -815,7 +816,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h2>Cole o pedido na sua IA e decida depois</h2>
 <ol class="tres">
 <li><p>Copie o pedido abaixo.</p></li>
-<li><p>Cole no Claude Code, no Codex ou em outra IA que trabalhe nos arquivos do seu computador.</p></li>
+<li><p>Cole no Claude Code, no Codex ou em outra IA que trabalhe nos arquivos do seu computador. O chat comum do site não consegue ler a sua máquina.</p></li>
 <li><p>Leia o resultado e volte às <a href="#jeitos">4 perguntas</a> para decidir.</p></li>
 </ol>
 <div class="pedido">
@@ -824,7 +825,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Baixe o repositório https://github.com/inematds/magnitude para uma pasta nova e me explique em poucas frases o que ele faz. Depois rode o script kit/qual_maquina.py, que só lê a memória, a placa e o disco, e me mostre o resultado em linguagem simples: qual máquina da tabela é a mais próxima da minha e quais modelos cabem no meu disco. Lembre que a velocidade é medição dos criadores do Magnitude. Não instale o Magnitude e não baixe nenhum modelo sem o meu sim. Se eu decidir continuar, siga a lista do meu sistema em kit/checklists, um passo por vez, e faça a cópia da minha configuração antes de conectar qualquer ferramenta.</pre>
+<pre id="pedidoTxt">Baixe o repositório https://github.com/inematds/magnitude para uma pasta nova e me explique em poucas frases o que ele faz. Depois rode o script kit/qual_maquina.py, que só lê a memória, a placa e o disco, e me mostre o resultado em linguagem simples: qual máquina da tabela é a mais próxima da minha e quais modelos cabem no meu disco. Lembre que a velocidade é medição dos criadores do Magnitude. Não instale o Magnitude e não baixe nenhum modelo sem o meu sim. Se eu decidir continuar, siga a lista do meu sistema em kit/checklists, um passo por vez, e use kit/copia_config.py para guardar a minha configuração antes de conectar qualquer ferramenta.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -847,7 +848,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="numeros">
 <div class="numero"><b>28 tok/s</b><span>modelo de 180 bilhões numa RTX 3060 de 12 GB com 32 GB de RAM. Mediram: os criadores.</span></div>
 <div class="numero"><b>20,6 a 20,9</b><span>tokens por segundo do Magnitude contra 16,9 a 18,0 do Strata. Mediu: um teste independente, numa máquina.</span></div>
-<div class="numero"><b>15 de 15</b><span>testes do leitor do kit passando em Linux, em 26/12/2026. Medimos nós. No Mac e no Windows ainda não testamos.</span></div>
+<div class="numero"><b>21 de 21</b><span>testes dos scripts do kit passando em Linux, em 26/12/2026. Medimos nós. No Mac e no Windows ainda não testamos.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Este kit não é oficial e não tem ligação com o Magnitude. Fontes lidas em 26/12/2026: <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">código do Magnitude</a>, <a href="https://docs.magnitude.dev" target="_blank" rel="noopener">documentação</a>, <a href="https://magnitude.dev/benchmarks" target="_blank" rel="noopener">velocidades</a>, <a href="https://magnitude.dev/models" target="_blank" rel="noopener">modelos</a> e <a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">código do Strata</a>. Versões na data: Magnitude 0.3.53 e Strata 0.2.44.</p>
 </div></section>

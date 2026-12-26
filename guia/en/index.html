@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnitude: run an AI bigger than your graphics card at home</title>
+<meta name="description" content="See which large AI fits your PC or Mac before you download. Free kit to pick a model, install Magnitude, and connect it to Claude Code, Codex, or Hermes.">
+<meta property="og:title" content="Run AI bigger than your graphics card with Magnitude">
+<meta property="og:description" content="See what fits on your computer before you download. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/magnitude/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/magnitude/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/magnitude/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/magnitude/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+
+.vel{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vel li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em;gap:12px;align-items:center}
+.vel i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--fill) var(--v),var(--line) var(--v))}
+.vel b{font:800 1.15rem Sora,sans-serif;text-align:right}
+@media(max-width:540px){.vel li{grid-template-columns:minmax(0,1fr) 3.2em}.vel i{grid-column:1/3;grid-row:2}}
+.lab+.mini{margin:14px 0 0;max-width:46em}
+.parte>.faca-t{font-size:clamp(1.3rem,2.6vw,1.7rem)}
+#importantes .duas{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:980px){#importantes .duas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧊 Magnitude</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#quem">Where to start</a><a href="#passos">How to do it</a><a href="#jeitos">4 questions</a><a href="#custos">How much it costs</a><a href="#comecar">Get the kit</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Magnitude</span> <span class="esp">A kit to pick a model, install it, and connect your tools</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Run AI bigger than a GPU.</span> <span class="l">Magnitude splits the load.</span> <span class="l">The kit shows what fits.</span></span>
+</h1>
+<p class="lead">Magnitude is a free, open program that runs AI models on your computer, even when they don't fit on your graphics card. This kit shows what to expect from your machine before you download dozens of gigabytes, and how to undo it.</p>
+</div>
+<figure class="f2"><img alt="Magnitude kit banner: a graphics card sharing an AI model with the memory and the SSD" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and start</a>
+<a class="btn ghost" href="#parte-1">See what fits</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free, for Mac, Windows, and Linux.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kit's reader only reads: it doesn't install or download anything.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>We didn't run Magnitude: each number says who measured it.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Open computer with cubes of blue light flowing from the graphics card to the memory and the SSD" height="673" src="../assets/hero.jpg" width="1200"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">What this kit is for</p>
+<p class="frase"><strong>You find out which big AI your computer can handle and connect that AI to the tools you already use.</strong> The kit helps with three things:</p>
+<ul class="tres-j">
+<li>read your machine's specs and find the closest one in the creators' table;</li>
+<li>install and choose the model with a list for each system;</li>
+<li>connect it to Claude Code, Codex, or Hermes, with a backup so you can go back.</li>
+</ul>
+<p class="mut">An example: a model with 180 billion parameters, the numbers it learned, takes up 66 GB. The creators ran it on a 12 GB graphics card, with 32 GB of RAM, at 28 tokens per second. That is their measurement.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Where to start</p>
+<h2>Pick the sentence that sounds like you</h2>
+<p class="sub">There are 4 questions. If you have never run AI on your computer, start with the first one.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Woman smiling next to a laptop" height="507" loading="lazy" src="../assets/quem-1.jpg" width="760"><span class="mp-n">1 · What fits</span><b>“Can my PC handle it?”</b><span class="mp-d">You want to know before spending hours downloading.</span></a>
+<a class="mp" href="#parte-2"><img alt="Man with a beard and white shirt in an office" height="507" loading="lazy" src="../assets/quem-2.jpg" width="760"><span class="mp-n">2 · Install and choose</span><b>“There are too many models”</b><span class="mp-d">You see names, bits, and sizes and don't know which one to get.</span></a>
+<a class="mp" href="#parte-3"><img alt="Gray-haired woman at home, with a computer behind" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · Connect</span><b>“I want to use it in Claude Code”</b><span class="mp-d">And you're afraid of messing up your settings.</span></a>
+<a class="mp" href="#parte-4"><img alt="Young man in a green T-shirt at home" height="507" loading="lazy" src="../assets/quem-4.jpg" width="760"><span class="mp-n">4 · Compare</span><b>“I already use Strata”</b><span class="mp-d">You want to know if switching is worth it.</span></a>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The six topics in the kit: what fits, choosing a model, installing, connecting, real speed, and how to go back" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"></figure>
+<hr class="risco">
+<p class="kicker">How to do it</p>
+<h2>From question to running AI in 5 steps</h2>
+<p class="sub">You can stop at any step. Nothing gets installed through step two.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>See what your computer can do</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>The kit's reader checks your memory, graphics card, and disk. Then it shows the closest row in the table.</p></div>
+<p class="porque"><span>Why</span> A large model takes hours to download. It's better to know first.</p>
+<a class="ir" href="#parte-1">Do it now, in question 1</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>Choose the size</h3></header>
+<div class="quem"><span class="tag">You</span><p>Compare the GB with your disk space and decide how many bits you want.</p></div>
+<p class="porque"><span>Why</span> Fewer bits means lighter and faster, but further from the original.</p>
+<a class="ir" href="#parte-2">Do it now, in question 2</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>Install and ask a question</h3></header>
+<div class="quem"><span class="tag">You</span><p>Install the official app and download a recommended model.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>Magnitude adjusts the model to fit your computer.</p></div>
+<p class="porque"><span>Why</span> Testing in the chat first tells you if a problem comes from the model or the tool.</p>
+<a class="ir" href="#parte-2">Do it now, in question 2</a></article>
+<article class="passo">
+<header><span class="n">4</span><h3>Save a copy and connect</h3></header>
+<div class="quem"><span class="tag">The AI</span><p>Copies your current settings.</p></div>
+<div class="quem"><span class="tag">You</span><p>Click Connect and paste the command.</p></div>
+<p class="porque"><span>Why</span> Connecting changes your tool's settings.</p>
+<a class="ir" href="#parte-3">Do it now, in question 3</a></article>
+<article class="passo">
+<header><span class="n">5</span><h3>Measure and decide whether to keep it</h3></header>
+<div class="quem"><span class="tag">You</span><p>Check the real speed and compare it with what you used before.</p></div>
+<p class="porque"><span>Why</span> The app's estimate isn't the speed you'll get in everyday use.</p>
+<a class="ir" href="#parte-4">Do it now, in question 4</a></article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 questions</p>
+<h2>What do you need to know before running AI at home?</h2>
+<p class="sub">Think of it like moving: check that it fits, choose what to bring, turn on the lights, and only then decide if it stays.</p>
+<nav class="trilha" aria-label="The 4 questions"><a href="#parte-1">1. What fits</a><a href="#parte-2">2. Install</a><a href="#parte-3">3. Connect</a><a href="#parte-4">4. Compare</a></nav>
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">What can my computer run?</h3>
+<p class="resposta">Magnitude splits the model across three floors: <b>graphics card, RAM, and SSD</b>. This works for MoE models, which are made of parts that don't all work at once. The more that fits on the top floor, the faster it runs.</p>
+</div><figure><img alt="Three glass floors with a graphics card, memory, and an SSD, connected by cubes of blue light" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Pick a machine and see the speed</h4>
+<div class="ops" data-grupo role="group" aria-label="Machine"><button type="button" data-ver="m0">RTX 3060</button><button type="button" data-ver="m1">RTX 3090</button><button type="button" data-ver="m2">RTX 5090</button><button type="button" data-ver="m3">Mac M2 Pro</button><button type="button" data-ver="m4">Mac M4 Pro</button><button type="button" data-ver="m5">Mac M5 Pro</button><button type="button" data-ver="m6">DGX Spark</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="m0"><h5>RTX 3060 12 GB + 32 GB RAM</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:10.8%"></i><b>77</b></li><li><span>Mistral 95B</span><i style="--v:5.4%"></i><b>38</b></li><li><span>Qwen 180B</span><i style="--v:3.9%"></i><b>28</b></li><li><span>DeepSeek 552B</span><i style="--v:1.5%"></i><b>6</b></li></ul></div>
+<div class="cx" data-caso="m1"><h5>RTX 3090 24 GB + 64 GB RAM</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:39.0%"></i><b>277</b></li><li><span>Mistral 95B</span><i style="--v:13.7%"></i><b>97</b></li><li><span>Qwen 180B</span><i style="--v:11.1%"></i><b>79</b></li><li><span>DeepSeek 552B</span><i style="--v:2.1%"></i><b>15</b></li></ul></div>
+<div class="cx" data-caso="m2"><h5>RTX 5090 32 GB + 64 GB RAM</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:100.0%"></i><b>710</b></li><li><span>Mistral 95B</span><i style="--v:38.0%"></i><b>270</b></li><li><span>Qwen 180B</span><i style="--v:25.2%"></i><b>179</b></li><li><span>DeepSeek 552B</span><i style="--v:4.4%"></i><b>31</b></li></ul></div>
+<div class="cx" data-caso="m3"><h5>Mac mini M2 Pro 32 GB</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:6.9%"></i><b>49</b></li><li><span>Mistral 95B</span><i style="--v:2.8%"></i><b>20</b></li><li><span>Qwen 180B</span><i style="--v:3.4%"></i><b>24</b></li><li><span>DeepSeek 552B</span><i style="--v:1.5%"></i><b>4</b></li></ul></div>
+<div class="cx" data-caso="m4"><h5>Mac mini M4 Pro 48 GB</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:13.5%"></i><b>96</b></li><li><span>Mistral 95B</span><i style="--v:5.8%"></i><b>41</b></li><li><span>Qwen 180B</span><i style="--v:7.5%"></i><b>53</b></li><li><span>DeepSeek 552B</span><i style="--v:1.5%"></i><b>6</b></li></ul></div>
+<div class="cx" data-caso="m5"><h5>Mac mini M5 Pro 48 GB</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:13.9%"></i><b>99</b></li><li><span>Mistral 95B</span><i style="--v:7.6%"></i><b>54</b></li><li><span>Qwen 180B</span><i style="--v:7.9%"></i><b>56</b></li><li><span>DeepSeek 552B</span><i style="--v:1.8%"></i><b>13</b></li></ul></div>
+<div class="cx" data-caso="m6"><h5>DGX Spark 128 GB</h5><ul class="vel"><li><span>Qwen4 35B</span><i style="--v:22.8%"></i><b>162</b></li><li><span>Mistral 95B</span><i style="--v:10.7%"></i><b>76</b></li><li><span>Qwen 180B</span><i style="--v:13.1%"></i><b>93</b></li><li><span>DeepSeek 552B</span><i style="--v:6.5%"></i><b>46</b></li></ul></div>
+</div>
+</div>
+<p class="mini">Tokens (pieces of words) per second. <b>Measured by the creators of Magnitude, not by us</b>, checked on December 26, 2026, at <a href="https://magnitude.dev/benchmarks" target="_blank" rel="noopener">magnitude.dev/benchmarks</a>.</p>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Find the line closest to your machine</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Run the kit's reader and explain the result to me.”</p></div><div><h5>What you see</h5><p><code>Máquina mais próxima:</code> (closest machine) and, for each model, the speed and the disk check: <code>cabe</code> (fits) or <code>faltam</code> (not enough space).</p></div><div><h5>If something goes wrong</h5><p><code>Não há máquina parecida na tabela</code> (no similar machine): see question 2 for what the app recommends.</p></div></li>
+</ol><div class="quiz"><h4>Check that it makes sense</h4>
+<p>Bia has an RTX 3060 12 GB, 32 GB of RAM, and free disk space. She wants Qwen 3.8 Flash Next, a 66 GB MoE model. What should she expect?</p>
+<div class="ops"><button type="button" data-q="It does open. It's MoE: what doesn't fit on the card and in RAM comes from the SSD.">It won't open at all</button><button type="button" data-q="ok|Correct. The creators measured 28 tokens per second on this machine. On an RTX 5090, 179.">It runs, just more slowly</button><button type="button" data-q="No. Compare the two in the chart: 28 versus 179.">It runs like on the RTX 5090</button></div>
+<p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Dig deeper</h4>
+<details><summary>How can a model bigger than the card run?</summary><p>It has to be an MoE model: one divided into parts called experts. According to the project, only about 5% of them work on each token. The card holds the base and the most used experts. RAM holds the next ones. The SSD holds the rest. The program predicts which ones are coming and fetches them ahead of time.</p></details>
+<details><summary>What if the model isn't that type?</summary><p>A dense model uses all its parts all the time and doesn't run across floors. It has to fit in the card's memory, or in the Mac's.</p></details>
+<details><summary>What is the minimum?</summary><p>The documentation doesn't set a memory minimum. But the card needs to hold at least the experts in use. It works on Macs with an Apple chip and on NVIDIA RTX 30 or newer, AMD, and Intel. Without a compatible card, it uses only the processor, with smaller models.</p></details>
+<details><summary>Does reading from the SSD wear it out?</summary><p>No. The project says that reading the model doesn't write anything. The download writes once.</p></details>
+<details><summary>The creators' full table</summary><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Machine</th><th>Qwen4 35B</th><th>Mistral 5 Nano 95B</th><th>Qwen 3.8 Flash Next 180B</th><th>DeepSeek V4.1 Flash 552B</th></tr></thead><tbody><tr><th>RTX 3060 12 GB, with 32 GB of RAM</th><td data-c="Qwen4 35B">77</td><td data-c="Mistral 5 Nano 95B">38</td><td data-c="Qwen 3.8 Flash Next 180B">28</td><td data-c="DeepSeek V4.1 Flash 552B">6</td></tr><tr><th>RTX 3090 24 GB, with 64 GB of RAM</th><td data-c="Qwen4 35B">277</td><td data-c="Mistral 5 Nano 95B">97</td><td data-c="Qwen 3.8 Flash Next 180B">79</td><td data-c="DeepSeek V4.1 Flash 552B">15</td></tr><tr><th>RTX 5090 32 GB, with 64 GB of RAM</th><td data-c="Qwen4 35B">710</td><td data-c="Mistral 5 Nano 95B">270</td><td data-c="Qwen 3.8 Flash Next 180B">179</td><td data-c="DeepSeek V4.1 Flash 552B">31</td></tr><tr><th>Mac mini M2 Pro 32 GB</th><td data-c="Qwen4 35B">49</td><td data-c="Mistral 5 Nano 95B">20</td><td data-c="Qwen 3.8 Flash Next 180B">24</td><td data-c="DeepSeek V4.1 Flash 552B">4</td></tr><tr><th>Mac mini M4 Pro 48 GB</th><td data-c="Qwen4 35B">96</td><td data-c="Mistral 5 Nano 95B">41</td><td data-c="Qwen 3.8 Flash Next 180B">53</td><td data-c="DeepSeek V4.1 Flash 552B">6</td></tr><tr><th>Mac mini M5 Pro 48 GB</th><td data-c="Qwen4 35B">99</td><td data-c="Mistral 5 Nano 95B">54</td><td data-c="Qwen 3.8 Flash Next 180B">56</td><td data-c="DeepSeek V4.1 Flash 552B">13</td></tr><tr><th>DGX Spark 128 GB</th><td data-c="Qwen4 35B">162</td><td data-c="Mistral 5 Nano 95B">76</td><td data-c="Qwen 3.8 Flash Next 180B">93</td><td data-c="DeepSeek V4.1 Flash 552B">46</td></tr></tbody></table></div><p>Qwen4 is in 4 bits and the others are in 2 bits. A 4,000-token prompt, one conversation at a time, with a small model helping to get words ready ahead of time. Version 0.3.40 for Mistral and 0.3.20 for the others. The PCs used a fast SSD.</p></details>
+</div><p class="analogia"><b>Like in everyday life:</b> what you use all the time stays on the kitchen counter, the rest in the pantry or the basement. Getting something from the basement takes longer.</p>
+<p class="guarde"><span>Remember this</span> You can run a model bigger than the card, but not at the same speed.</p>
+</article>
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">How do I install it and choose a model?</h3>
+<p class="resposta">You install an app, it reads your computer, and it <b>recommends up to three models</b>. Before you download, check the size and the bits: the fewer the bits, the more compressed the model.</p>
+</div><figure><img alt="Laptop and computer with three blocks of green crystal, from smallest to largest" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Change the bits and see the size and speed</h4>
+<div class="ops" data-grupo role="group" aria-label="Bits per model number"><button type="button" data-ver="b2">2 bits</button><button type="button" data-ver="b3">3 bits</button><button type="button" data-ver="b4">4 bits</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="b2"><h5>33.1 GB · estimated 180 tok/s</h5><p>The lightest and fastest. It's also the furthest from the original.</p></div>
+<div class="cx" data-caso="b3"><h5>44.3 GB · estimated 116 tok/s</h5><p>The middle ground. A larger part stays in RAM.</p></div>
+<div class="cx" data-caso="b4"><h5>61.9 GB · estimated 81 tok/s</h5><p>The closest to the original. It's what the app recommended on that PC.</p></div>
+</div>
+</div>
+<p class="mini">Mistral 5 Nano 95B, on a PC with 31 GB of graphics memory and <b>96 GB of RAM</b>, far more than usual. Estimates from the app.</p>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Install, download a model, and measure</h4></div>
+<ol class="faz">
+<li><div><h5>You download</h5><p>The installer for Mac, Windows, or Linux at <a href="https://magnitude.dev/download" target="_blank" rel="noopener">magnitude.dev/download</a>.</p></div><div><h5>You see</h5><p>When you open it, it reads your machine and shows the recommended models.</p></div><div><h5>If it goes wrong</h5><p>Didn't find your graphics card? Update the driver and see the <a href="https://github.com/inematds/magnitude/blob/main/kit/checklists" target="_blank" rel="noopener">list for your system</a>.</p></div></li>
+<li><div><h5>You choose</h5><p>A recommended model, then click <b>Download</b>.</p></div><div><h5>You see</h5><p>The model loads and the <b>Chat</b> opens.</p></div><div><h5>If it goes wrong</h5><p>Download failed? Check your internet and disk space, then click <b>Retry</b>.</p></div></li>
+<li><div><h5>You measure</h5><p>Ask a question and open <b>Settings → Usage</b>.</p></div><div><h5>You see</h5><p>The actual speed, to compare with the “Est.” estimate.</p></div><div><h5>If it goes wrong</h5><p>Slow? Try fewer bits and close other programs.</p></div></li>
+</ol><h4 class="faca-t">Three models, same prompt: a 3D tower</h4><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Model</th><th>Type</th><th>Creators' score</th><th>Result in the demo</th></tr></thead><tbody><tr><th>Mistral 5 Nano 95B</th><td data-c="Type">MoE</td><td data-c="Creators' score">62%</td><td data-c="Result in the demo">detailed tower, in 23 minutes, at about 70 tok/s</td></tr><tr><th>Qwen4 35B</th><td data-c="Type">MoE</td><td data-c="Creators' score">43%</td><td data-c="Result in the demo">good tower, made of blocks</td></tr><tr><th>Muse Glimmer 1.5</th><td data-c="Type">dense, no floors</td><td data-c="Creators' score">60%</td><td data-c="Result in the demo">less detailed, in the tester's opinion</td></tr></tbody></table></div><div class="quiz"><h4>Check your understanding</h4>
+<p>The app shows “Est. 81 tok/s”. What does that mean?</p>
+<div class="ops"><button type="button" data-q="ok|Right. The actual speed appears in Settings → Usage, after you use it.">It's only an estimate</button><button type="button" data-q="Not yet. It's a calculation made before the download.">It was measured on my PC</button><button type="button" data-q="No. The documentation itself calls it an estimate.">It's the guaranteed speed</button></div>
+<p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Dig deeper</h4>
+<details><summary>The three sizes side by side</summary><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Mistral 5 Nano 95B</th><th>Download</th><th>App's estimate</th></tr></thead><tbody><tr><th>2 bits</th><td data-c="Download">33.1 GB</td><td data-c="App's estimate">180 tok/s</td></tr><tr><th>3 bits</th><td data-c="Download">44.3 GB</td><td data-c="App's estimate">116 tok/s</td></tr><tr><th>4 bits</th><td data-c="Download">61.9 GB</td><td data-c="App's estimate">81 tok/s</td></tr></tbody></table></div></details>
+<details><summary>What does the percentage score mean?</summary><p>Magnitude's models page compares each model with the best one available at the time, which counts as 100%. It's based on the Epoch AI index. When Epoch hasn't rated a model, the creators estimate the score. The direct comparison with Claude Sonnet 5.5 going around in videos isn't confirmed.</p></details>
+<details><summary>Can I use it on a basic laptop?</summary><p>In one demo, a MacBook Pro with 16 GB got a suggestion for Qwen4 35B at 2 bits: a 36.8 GB download and an estimated 22 tokens per second, reading from the SSD. It made a snake game that worked. On the PC with 96 GB of RAM, Mistral made the snake game in 3D.</p><p>A useful difference showed up there. In the Chat, the AI gave the code for the person to copy and save. Connected to Hermes, a tool that works with files, it built the tower on its own.</p></details>
+<details><summary>I already have models. Do I need to download them again?</summary><p>No. Magnitude finds GGUF files, a common model format, from LM Studio, Ollama, llama.cpp, and Hugging Face, and uses them where they are, without copying them.</p></details>
+<details><summary>Can I search for other models?</summary><p>Yes. In <b>Explore models</b>, you can search Hugging Face, a site that collects models. Only families that the program can run show up. The list includes versions modified by other people. Whoever downloads a model is responsible for its license and how it's used.</p></details>
+</div><p class="analogia"><b>Like in everyday life:</b> a high-resolution photo takes up more space, and a compressed one opens faster. Fewer bits means compressing the model.</p>
+<p class="guarde"><span>Remember this</span> Check the size before you download and the actual speed afterward.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">How do I connect it to the tool I already use?</h3>
+<p class="resposta">With one click on <b>Connect</b>. In Claude Code and Codex, the click changes a settings file, and <b>everything then depends on Magnitude being open</b>. Make a backup first.</p>
+</div><figure><img alt="Black box linked by three glowing cables to three screens" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Pick the tool and close Magnitude</h4>
+<div class="ops" data-grupo role="group" aria-label="Tool"><button type="button" data-ver="cc">Claude Code</button><button type="button" data-ver="cx">Codex</button><button type="button" data-ver="he">Hermes</button></div>
+<div class="ops" data-grupo role="group" aria-label="Magnitude"><button type="button" data-ver="on">Magnitude open</button><button type="button" data-ver="off">Magnitude closed</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="cc+on"><h5>Works with the local model and your account</h5><p>Your account's models still go to Anthropic, but they pass through Magnitude.</p></div>
+<div class="cx" data-caso="cc+off"><h5>Claude Code gets no response</h5><p>Not even from your account's models. Open Magnitude or disconnect.</p></div>
+<div class="cx" data-caso="cx+on"><h5>Works with the local model and your account</h5><p>Your account's models still go to OpenAI, but they pass through Magnitude.</p></div>
+<div class="cx" data-caso="cx+off"><h5>Codex gets no response</h5><p>Not even from your account's models. Open Magnitude or disconnect.</p></div>
+<div class="cx" data-caso="he+on"><h5>Hermes gets one more provider</h5><p>It shows up under the name magnitude and uses the local model.</p></div>
+<div class="cx" data-caso="he+off"><h5>The local model stops responding</h5><p>The magnitude provider depends on the program being open.</p></div>
+</div>
+</div><div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Connect with a backup saved</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Back up the settings before connecting, as described in the kit.”</p></div><div><h5>What you see</h5><p><code>Cópia guardada em</code> (backup saved in) and the folder name.</p></div><div><h5>If it goes wrong</h5><p><code>Já existe uma cópia</code> (a backup already exists): it leaves that backup alone. Ask the AI to explain.</p></div></li>
+<li><div><h5>You click</h5><p><b>Connections</b>, your tool, <b>Connect</b>. Choose the model and copy the command.</p></div><div><h5>What you see</h5><p>A ready-made command to paste into the terminal, in the project folder.</p></div><div><h5>If it goes wrong</h5><p>The tool doesn't see the model? Use <b>Refresh connection</b> and open it again.</p></div></li>
+<li><div><h5>You switch back</h5><p>Click <b>Disconnect</b> and reopen the tool.</p></div><div><h5>What you see</h5><p>It works without Magnitude again.</p></div><div><h5>If it goes wrong</h5><p>Is something different? Ask the AI to compare it with the backup and restore it.</p></div></li>
+</ol><div class="quiz"><h4>Check that it's clear</h4>
+<p>Leo connected Claude Code to Magnitude and then closed Magnitude. Claude Code stopped working. What should Leo do?</p>
+<div class="ops"><button type="button" data-q="There's nothing wrong with the account. It's the path to it that goes through Magnitude.">Pay for another subscription</button><button type="button" data-q="No need. The settings point to a program that is closed.">Reinstall Claude Code</button><button type="button" data-q="ok|Right. While it's connected, everything goes through Magnitude. The other way out is to disconnect and reopen Claude Code.">Open Magnitude</button></div>
+<p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Dig deeper</h4>
+<details><summary>What changes in each tool?</summary><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Tool</th><th>What Connect changes</th><th>Does Magnitude need to be open?</th></tr></thead><tbody><tr><th>Claude Code</th><td data-c="What Connect changes">its global settings</td><td data-c="Does Magnitude need to be open?">yes, for everything</td></tr><tr><th>Codex</th><td data-c="What Connect changes">the global settings and a list of models</td><td data-c="Does Magnitude need to be open?">yes, for everything</td></tr><tr><th>Hermes</th><td data-c="What Connect changes">adds a provider</td><td data-c="Does Magnitude need to be open?">only for the local model</td></tr></tbody></table></div><p>The file names and commands are in the <a href="https://github.com/inematds/magnitude/blob/main/kit/CONECTAR.md" target="_blank" rel="noopener">kit's connection guide</a>.</p></details>
+<details><summary>What other tools can connect?</summary><p>Pi, OpenCode, OpenClaw, Oh My Pi, and Cline also have the button. Others can use the OpenAI-compatible API, an address on your computer that receives the prompts.</p></details>
+<details><summary>Do my files leave my computer?</summary><p>With the local model, no: the project says prompts and files stay on your machine and the internet is only used for downloads. If you choose a model from your account, the prompt goes to the company, as before.</p></details>
+<details><summary>Can I use it from another computer at home?</summary><p>Yes, by turning on network access in the settings and using the key the program shows. Don't open this up to the internet.</p></details>
+</div><p class="analogia"><b>Like in everyday life:</b> it's a detour on a street. While the sign is up, every car takes it, even those headed to the usual place.</p>
+<p class="guarde"><span>Remember this</span> Back up before connecting. To switch back: Disconnect and reopen.</p>
+</article>
+
+<article class="parte" id="parte-4" aria-labelledby="p4h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p4h">Magnitude or Strata?</h3>
+<p class="resposta">Both have the <b>same idea</b>, and both are free and open. The difference is in the program, the graphics cards and the models each one supports. Test both with the same model and keep whichever works best on your machine.</p>
+</div><figure><img alt="Two engines side by side, one with a blue light and the other with a green light" height="505" loading="lazy" src="../assets/parte-4.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>What matters most to you?</h4>
+<div class="ops" data-grupo role="group" aria-label="Priority"><button type="button" data-ver="v">Speed</button><button type="button" data-ver="r">Free RAM</button><button type="button" data-ver="p">Older card</button><button type="button" data-ver="m">A specific model</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="v"><h5>Magnitude came out ahead in one test</h5><p>20.6 to 20.9 tokens per second, compared with 16.9 to 18.0 for Strata. It was just one machine, with two runs of each.</p></div>
+<div class="cx" data-caso="r"><h5>Magnitude left more RAM free in the same test</h5><p>Strata left 8 to 9 GiB less. In return, it used about 1.5 GiB less of the graphics card.</p></div>
+<div class="cx" data-caso="p"><h5>Look at Strata first</h5><p>It lists NVIDIA's GTX 10 and RTX 20 series. Magnitude requires an RTX 30 or newer to use the card through CUDA.</p></div>
+<div class="cx" data-caso="m"><h5>Check both lists</h5><p>Model families change with each version. Look for your model on both pages before you install.</p></div>
+</div>
+</div><h4 class="faca-t">Both, according to their own documentation</h4><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>What to compare</th><th>Magnitude</th><th>Strata</th></tr></thead><tbody><tr><th>Idea</th><td data-c="Magnitude">splits the work across graphics card, RAM and SSD</td><td data-c="Strata">splits the work across graphics card, RAM and SSD</td></tr><tr><th>License</th><td data-c="Magnitude">Apache 2.0</td><td data-c="Strata">MIT</td></tr><tr><th>Systems</th><td data-c="Magnitude">macOS, Windows and Linux</td><td data-c="Strata">macOS, Windows and Linux</td></tr><tr><th>Graphics cards</th><td data-c="Magnitude">NVIDIA RTX 30 or newer, AMD and Intel (Vulkan), Apple chip</td><td data-c="Strata">NVIDIA GTX 10 and up, AMD, Intel Arc, Apple chip</td></tr><tr><th>App</th><td data-c="Magnitude">yes</td><td data-c="Strata">yes</td></tr><tr><th>Tools</th><td data-c="Magnitude">Claude Code, Codex, Hermes and others</td><td data-c="Strata">Claude Code, Codex, Hermes and others</td></tr></tbody></table></div><div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Compare them on your machine</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Help me compare the two with the same model and the same three questions.”</p></div><div><h5>What you see</h5><p>A summary sheet with speed, free memory and answer quality.</p></div><div><h5>If something goes wrong</h5><p>Don't run both at once: one takes memory away from the other.</p></div></li>
+</ol><div class="quiz"><h4>Check your understanding</h4>
+<p>One test showed Magnitude running faster on a mini PC. What does that prove about your computer?</p>
+<div class="ops"><button type="button" data-q="ok|Right. It was one machine, one model and two runs. It's worth testing on yours.">Not much: it's a hint</button><button type="button" data-q="A different card and a different version can change the result.">It will be faster on mine</button><button type="button" data-q="No. It ran the same model and used less graphics card memory.">Strata is no good</button></div>
+<p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Dig deeper</h4>
+<details><summary>How was this test done?</summary><p>It was published on December 23, 2026, on <a href="https://dev.to/mouseannoying/running-a-35b-llm-on-a-mini-pc-part-two-introducing-strata-589k" target="_blank" rel="noopener">dev.to</a> by someone who uses both. They used a mini PC with a Radeon 890M integrated GPU and 64 GB of RAM, Qwen4 35B in 3 bits, Magnitude 0.3.28 and Strata 0.2.40. Speculative decoding, which guesses words ahead, was turned off in both. Total time was 113.6 to 116.6 seconds, compared with 123.9 to 128.1.</p></details>
+<details><summary>Are there opposite results?</summary><p>Yes, against a different program. On version 0.3.1, someone with an RTX 5080 measured 25.6 tokens per second on Magnitude and 79.5 on Ollama, with the same file. The <a href="https://github.com/magnitudedev/magnitude/issues/269" target="_blank" rel="noopener">report</a> was closed. The program has changed a lot since then.</p></details>
+<details><summary>Where can I learn Strata?</summary><p>In our <a href="https://inematds.github.io/strata-no-seu-pc/guia/en/" target="_blank" rel="noopener">Strata on Your PC guide</a>, also free.</p></details>
+</div><p class="analogia"><b>Like in everyday life:</b> two cars with the same advertised gas mileage use different amounts on your route. Only your route can settle it.</p>
+<p class="guarde"><span>Remember this</span> Same model, same question, on your machine: that's when the comparison counts.</p>
+</article>
+
+<div class="lado"><h3>The 4 questions side by side</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Question</th><th>What you decide</th><th>Does it change anything on your computer?</th></tr></thead><tbody><tr><th>1 · What fits</th><td data-c="What you decide">whether it’s worth trying</td><td data-c="Does it change anything on your computer?">no</td></tr><tr><th>2 · Install</th><td data-c="What you decide">the model and the bits</td><td data-c="Does it change anything on your computer?">yes: program and download</td></tr><tr><th>3 · Connect</th><td data-c="What you decide">which tool uses the model</td><td data-c="Does it change anything on your computer?">yes: that tool’s settings</td></tr><tr><th>4 · Compare</th><td data-c="What you decide">which program stays</td><td data-c="Does it change anything on your computer?">only if you test another one</td></tr></tbody></table></div></div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Key questions</p>
+<h2>Three doubts before you download</h2>
+<div class="duas">
+<div class="bloco questao"><img class="q-foto" alt="Speedometer next to a stopwatch" height="505" loading="lazy" src="../assets/questao-1.jpg" width="900"><h3 class="q-tit"><span>1</span>Will it be as good as the AI I pay for?</h3>
+<p><b>Usually, no.</b> The top-ranked model on Magnitude’s list scores 70%, where the best model available today counts as 100%. The ones that fit on a regular PC score lower than that. Use it for repetitive tasks, private text, and testing.</p>
+<p class="analogia"><b>Like in everyday life:</b> cooking at home doesn’t replace every restaurant, but it takes care of lunch.</p></div>
+<div class="bloco questao"><img class="q-foto" alt="SSD next to a stack of crystal cubes" height="505" loading="lazy" src="../assets/questao-2.jpg" width="900"><h3 class="q-tit"><span>2</span>Do I need to buy a part?</h3>
+<p><b>Don’t buy anything before testing.</b> Run it with what you have. If the model reads a lot from the SSD, more RAM usually helps. The numbers in the table come from the creators and may be different on your computer.</p>
+<p class="analogia"><b>Like in everyday life:</b> first you ride the bike, then you decide whether to change the wheel.</p></div>
+<div class="bloco questao"><img class="q-foto" alt="Padlock on a computer with its network cable unplugged" height="505" loading="lazy" src="../assets/questao-3.jpg" width="900"><h3 class="q-tit"><span>3</span>Is it really private?</h3>
+<p><b>With a local model, the prompt stays on your machine</b>, according to the project. But the tool connected to it may have its own connections, and the models in your account are still in the cloud. For sensitive data, check which model is selected.</p>
+<p class="analogia"><b>Like in everyday life:</b> a conversation at home is private, until someone puts it on speakerphone.</p></div>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>The program is free. The computer and the power are yours.</h2>
+<p class="sub">The guide, the kit and Magnitude are free, and the local model doesn't charge per question. You need the computer, disk space and internet to download, and you pay for the electricity. Only what you ask a subscription AI to do uses your plan.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 Subscription AI</h3><p class="mut">Optional. Claude Code or Codex can explain the kit and run the reader. This uses your quota, your plan's usage limit.</p></div>
+<div class="bloco"><h3>⚙️ Program on your machine</h3><p class="mut">The kit reader, Magnitude and the local model run on your computer. They don't use quota, only electricity.</p></div>
+<div class="bloco"><h3>🔌 Service API</h3><p class="mut">None. The address Magnitude creates stays on your computer and has no usage fees.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where you change the model</th></tr>
+<tr><td>Paste the kit's prompt into your AI (optional)</td><td>🧠 Claude Code or Codex</td><td>your plan's limit</td><td>in the tool's own model picker</td></tr>
+<tr><td>Read the machine and compare it with the table</td><td>⚙️ kit reader</td><td>nothing</td><td>doesn't use a model</td></tr>
+<tr><td>Download the program and the model</td><td>⚙️ Magnitude</td><td>internet and disk space</td><td>under Models, in the app</td></tr>
+<tr><td>Answer with the local model</td><td>⚙️ Magnitude</td><td>electricity</td><td>on the tool's card, under Connections</td></tr>
+<tr><td>Use a model from your account with the connection on</td><td>🧠 Claude Code or Codex</td><td>your plan's limit</td><td>in the tool's own model picker</td></tr>
+</table>
+<p class="sub">The kit doesn't lock you into any model. The local model's code goes into the command the app shows, in place of <code>MODEL_ID</code>.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need, and what the kit does not promise</h2>
+<div class="duas">
+<div class="bloco"><h3>You need</h3><ul class="lista sim">
+<li><div><strong>A 64-bit Mac, Windows, or Linux computer.</strong><span>macOS 15 or newer, Windows 10 version 1809 or newer, or a recent Linux, such as Ubuntu 22.04.</span></div></li>
+<li><div><strong>Disk space.</strong><span>From 33 GB to 258 GB for each model in the table. The smallest ones on the official list start at 1 GB.</span></div></li>
+<li><div><strong>Python 3.8 or newer, only for the kit's scripts.</strong><span>It is the language they are written in. Your AI helps you install it, once you say yes.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>The kit does not promise</h3><ul class="lista">
+<li><div><strong>The speed in the table on your computer.</strong><span>A different graphics card, SSD, or conversation changes the number.</span></div></li>
+<li><div><strong>That every model will run.</strong><span>Only families that Magnitude knows, and only the MoE type runs in floors.</span></div></li>
+<li><div><strong>An installation tested by us.</strong><span>The lists follow the official documentation as of December 26, 2026. The program changes almost every day.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What's in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you choose, install and connect a large AI on your computer. You won't waste downloads or lose your settings. You get everything on the list below. It's free and it's in Portuguese.</p>
+<div class="duas">
+<div class="bloco"><h3>The main pieces</h3><ul class="lista sim">
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/qual_maquina.py" target="_blank" rel="noopener">Your computer checker</a></strong><span>checks your RAM, graphics card and disk, and shows the closest row in the table. It warns you when no computer there is similar.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/TABELA.md" target="_blank" rel="noopener">Table of computers and models</a></strong><span>7 computers and 4 models, with date, version and who measured.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/CONECTAR.md" target="_blank" rel="noopener">Connection guide</a></strong><span>what changes in Claude Code, Codex and Hermes, the backup to make first and how to go back.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/copia_config.py" target="_blank" rel="noopener">Settings backup and restore</a></strong><span>saves your files before connecting, shows what changed and brings them back without deleting anything.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/checklists" target="_blank" rel="noopener">Checklists for Mac, Windows and Linux</a></strong><span>what to check beforehand, installation, first use and how to remove it.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Also included</h3><ul class="lista sim">
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/kit/DICAS.md" target="_blank" rel="noopener">15 tips</a></strong><span>bits, disk, estimates, the model's license and other catches.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Playbook</a></strong><span>the whole path, from an empty folder to a connected tool, with what to check at each step.</span></div></li>
+<li><div><strong><a href="https://github.com/inematds/magnitude/blob/main/FATOS.md" target="_blank" rel="noopener">Fact sheet</a></strong><span>each number with its source and date.</span></div></li>
+<li><div><strong>Automated tests</strong><span>they check the 7 computers, old graphics cards, invalid values and the settings restore.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Get the kit</p>
+<h2>Paste the prompt into your AI and decide later</h2>
+<ol class="tres">
+<li><p>Copy the prompt below.</p></li>
+<li><p>Paste it into Claude Code, Codex, or another AI that works with the files on your computer. A regular website chat can't read your machine.</p></li>
+<li><p>Read the result and go back to the <a href="#jeitos">4 questions</a> to decide.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This text is for the AI. You don't need to understand it all, just copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Download the repository https://github.com/inematds/magnitude into a new folder and explain to me in a few sentences what it does. Then run the script kit/qual_maquina.py, which only reads the memory, graphics card, and disk, and show me the result in plain language: which machine in the table is closest to mine and which models fit on my disk. Remind me that the speed was measured by the creators of Magnitude. Don't install Magnitude and don't download any model without my yes. If I decide to continue, follow the list for my system in kit/checklists, one step at a time, and use kit/copia_config.py to save my settings before connecting any tool.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to understand, without installing?</h3><p class="mut">Try the chart in <a href="#parte-1">question 1</a>. You pick a machine and see the numbers.</p></div>
+<div class="bloco"><h3>Where to download?</h3><p class="mut">The kit is at <a href="https://github.com/inematds/magnitude" target="_blank" rel="noopener">github.com/inematds/magnitude</a>. The program, with a ready-made installer, is at <a href="https://magnitude.dev/download" target="_blank" rel="noopener">magnitude.dev/download</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/magnitude/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/magnitude/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project on video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Who measured each number</h2>
+<div class="numeros">
+<div class="numero"><b>28 tok/s</b><span>A 180-billion model on an RTX 3060 with 12 GB and 32 GB of RAM. Measured by: the creators.</span></div>
+<div class="numero"><b>20.6 to 20.9</b><span>Tokens per second for Magnitude versus 16.9 to 18.0 for Strata. Measured by: an independent test, on one machine.</span></div>
+<div class="numero"><b>21 of 21</b><span>Tests of the kit's scripts passing on Linux, on December 26, 2026. We measured this. We haven't tested on Mac or Windows yet.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">This kit is not official and is not connected to Magnitude. Sources read on December 26, 2026: <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">Magnitude code</a>, <a href="https://docs.magnitude.dev" target="_blank" rel="noopener">documentation</a>, <a href="https://magnitude.dev/benchmarks" target="_blank" rel="noopener">speeds</a>, <a href="https://magnitude.dev/models" target="_blank" rel="noopener">models</a>, and <a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Strata code</a>. Versions on that date: Magnitude 0.3.53 and Strata 0.2.44.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. The app has windows and buttons. You only use the terminal to paste the command that connects your tool.</p></details>
+<details><summary>Is the app in Portuguese?</summary><p>The documentation and the buttons we mention are in English. That is why the guide keeps the original names, like Connect and Download.</p></details>
+<details><summary>Does it work without internet?</summary><p>According to the project, yes, once the model has been downloaded.</p></details>
+<details><summary>Why does the first answer take so long?</summary><p>The model is removed from memory after sitting idle for an hour. On your next question, it has to load again.</p></details>
+<details><summary>How do I remove everything?</summary><p>Disconnect your tools, delete the models in the app, and only then uninstall it. The list for your system shows the order.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What task would you do with an AI that doesn't charge per question?</h2>
+<p>The guide and the kit are free at inema.club, right on the web.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and start</a></div>
+<p class="tresv"><a href="#jeitos">See the 4 questions</a> <span>·</span> <a href="https://github.com/inematds/magnitude/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a> <span>·</span> <a href="https://inematds.github.io/strata-no-seu-pc/guia/en/" target="_blank" rel="noopener">Strata guide</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Magnitude · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/magnitude" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay", "proximo": "Next: ", "voltar": "Back: ", "pegar": "Get the kit", "ainda": "Not quite. "};
+(function(){
+  var K='magnitude-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>

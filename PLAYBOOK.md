@@ -28,11 +28,12 @@ magnitude/
 ├── kit/
 │   ├── qual_maquina.py      lê a máquina e acha a linha da tabela
 │   ├── maquinas.json        os números da tabela, usados pelo leitor
+│   ├── copia_config.py     guarda a configuração, compara e traz de volta
 │   ├── TABELA.md            os mesmos números, para ler
 │   ├── CONECTAR.md          cópia, conexão e volta
 │   ├── DICAS.md             15 dicas
 │   ├── checklists/          mac.md, windows.md, linux.md
-│   └── testes/              testes do leitor
+│   └── testes/              testes dos scripts
 ├── FATOS.md                 números com fonte e data
 └── guia/                    a página
 ```
@@ -88,17 +89,27 @@ Conferência: você tem a velocidade real ao lado da estimativa do aplicativo.
 
 Siga o [CONECTAR.md](kit/CONECTAR.md), nesta ordem: cópia, conexão, comando.
 
+```sh
+python3 kit/copia_config.py guardar claude-code
+```
+
+Conferência: aparece `Cópia guardada em`.
+
 Pedido para a sua IA:
 
-> Leia kit/CONECTAR.md. Faça a cópia da configuração da ferramenta que vou conectar e me mostre o nome do arquivo criado. Não conecte nada: eu faço isso no aplicativo.
+> Leia kit/CONECTAR.md. Rode kit/copia_config.py guardar para a ferramenta que vou conectar e me mostre a pasta criada. Não conecte nada: eu faço isso no aplicativo.
 
-Conferência: a cópia existe, e a ferramenta responde com o modelo local.
+Conferência final: a ferramenta responde com o modelo local.
 
 ### Passo 7: testar a volta 🧠
 
 Clique em **Disconnect**, feche o Magnitude e abra a ferramenta.
 
-Conferência: ela responde sem o Magnitude. Se não responder, traga a cópia de volta.
+Conferência: ela responde sem o Magnitude. Se não responder, traga a cópia de volta:
+
+```sh
+python3 kit/copia_config.py voltar claude-code
+```
 
 ## 5. Uso contínuo
 

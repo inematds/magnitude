@@ -76,7 +76,15 @@ class Escolha(unittest.TestCase):
         self.assertIn("chip do seu Mac", self.acha("Mac mini M4 Pro", "--tipo", "mac", "--ram", "48", "--chip", "M3 Max"))
         self.assertIn("não é a mesma", self.acha("RTX 3060", "--vram", "12", "--ram", "32", "--chip", "NVIDIA GeForce RTX 5070"))
         self.assertNotIn("Atenção", self.acha("RTX 3060", "--vram", "12", "--ram", "32", "--chip", "NVIDIA GeForce RTX 3060"))
-        self.assertIn("RTX 30 ou mais nova", self.acha("RTX 3060", "--vram", "12", "--ram", "32", "--chip", "NVIDIA GeForce RTX 2060"))
+
+    def test_nvidia_antiga_sai_sem_numero(self):
+        for chip in ("NVIDIA GeForce GTX TITAN X", "NVIDIA TITAN Xp", "NVIDIA GeForce RTX 2060", "Quadro RTX 6000", "Tesla P40"):
+            cod, out, _ = roda("--vram", "12", "--ram", "32", "--disco", "500", "--chip", chip)
+            self.assertEqual(cod, 2, chip)
+            self.assertIn("RTX 30 ou mais nova", out)
+            self.assertNotRegex(out, r"\d+ tok/s")
+        self.acha("RTX 3060", "--vram", "12", "--ram", "32", "--chip", "NVIDIA RTX 4000 Ada")
+
 
 
 class Disco(unittest.TestCase):

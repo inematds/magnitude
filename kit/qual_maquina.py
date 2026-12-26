@@ -24,6 +24,7 @@ from pathlib import Path
 DADOS = Path(__file__).resolve().parent / "maquinas.json"
 GB = 1024 ** 3
 PERTO = 0.9        # um PC "de 32 GB" costuma mostrar 30 ou 31
+ANTIGA = re.compile(r"\b(GTX|GT \d|MX\d|TITAN|Quadro|RTX 20\d\d|Tesla|T4\b)", re.I)  # antes da geração RTX 30
 MUITO_MAIOR = 1.35  # acima disso a linha vira piso, não comparação
 
 
@@ -89,6 +90,8 @@ def le_maquina():
 
 def compara(m, maquinas):
     """(linha, parecida, motivo). Nunca devolve linha maior que a máquina da pessoa: a tabela não vira promessa."""
+    if m["tipo"] == "placa" and ANTIGA.search(m["chip"]):
+        return None, False, "a documentação pede NVIDIA RTX 30 ou mais nova para usar a placa por CUDA, e a sua parece anterior"
     do_tipo = [x for x in maquinas if x["tipo"] == m["tipo"]]
     if not do_tipo:
         return None, False, "a tabela só tem PC com placa NVIDIA, Mac com chip Apple e DGX Spark"
@@ -115,9 +118,6 @@ def avisos(m, linha):
     a = []
     chip = m["chip"]
     if m["tipo"] == "placa":
-        velha = re.search(r"\b(GTX|RTX 20\d\d|Tesla [KMPV]|Quadro)", chip)
-        if velha:
-            a.append("A documentação pede NVIDIA RTX 30 ou mais nova para usar CUDA. Confira a sua antes de baixar.")
         medida = re.match(r"RTX \d+", linha["nome"]).group(0) if linha else ""
         if linha and chip and not re.search(medida + r"\b(?! Ti| Laptop)", chip):
             a.append("A sua placa não é a mesma desta linha. Memória igual não garante velocidade igual.")

@@ -26,6 +26,6 @@ Da documentação oficial, lida em 26/12/2026. **Nós não fizemos esta instala�
 
 ## Se quiser tirar
 
-- [ ] Primeiro, **Connections → Disconnect** em cada ferramenta ligada.
-- [ ] Remova o Magnitude pelo gerenciador de programas do sistema.
-- [ ] Os modelos baixados continuam em `~/.magnitude` e ocupam espaço. Apague cada um pelo aplicativo, em **Models → ⋯ → Delete**, antes de desinstalar.
+- [ ] 1º: **Connections → Disconnect** em cada ferramenta ligada. Depois, confira com `copia_config.py comparar`.
+- [ ] 2º: apague os modelos no aplicativo, em **Models → ⋯ → Delete**. Sem isso, eles continuam em `~/.magnitude` e ocupam dezenas de gigabytes.
+- [ ] 3º: Remova o Magnitude pelo gerenciador de programas do sistema.
