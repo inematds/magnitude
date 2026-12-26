@@ -4,14 +4,14 @@ Guía: https://inematds.github.io/magnitude/guia/es/ · Quién lo hace: 🧠 tú
 
 ## 1. Qué vas a construir
 
-El kit está en portugués.
+Un ordenador que ejecuta un modelo de IA grande y lo entrega a Claude Code, a Codex o a Hermes, con una copia de la configuración anterior para volver.
 
-Una computadora que ejecuta un modelo de IA grande y se lo entrega a Claude Code, a Codex o a Hermes, con una copia de la configuración anterior para volver atrás.
+El kit está en portugués.
 
 ```text
 lector del kit → tabla → instalar → descargar modelo → medir → copiar configuración → conectar
-                                                                         ↑                |
-                                                                         └─── volver ─────┘
+                                                                        ↑                 |
+                                                                        └──── volver ─────┘
 ```
 
 **Lo que ejecutamos:** los pasos 1 y 2, en Linux ARM64, el 26/12/2026. **Lo que no ejecutamos:** los pasos 3 a 7, que instalan y usan Magnitude. Siguen la documentación oficial de la misma fecha.
@@ -27,7 +27,7 @@ lector del kit → tabla → instalar → descargar modelo → medir → copiar 
 
 ```text
 magnitude/
-├── kit/                     (en portugués)
+├── kit/
 │   ├── qual_maquina.py      lee la máquina y encuentra la línea de la tabla
 │   ├── maquinas.json        los números de la tabla, usados por el lector
 │   ├── copia_config.py     guarda la configuración, compara y la recupera
@@ -42,7 +42,7 @@ magnitude/
 
 ## 4. Pasos
 
-### Paso 1: obtener el kit y revisarlo 🤖
+### Paso 1: obtener el kit y comprobar 🤖
 
 ```sh
 git clone https://github.com/inematds/magnitude.git
@@ -66,9 +66,9 @@ Pedido para tu IA:
 
 ### Paso 3: instalar Magnitude 🧠
 
-Descárgalo en [magnitude.dev/download](https://magnitude.dev/download) y sigue la lista de tu sistema: [Mac](kit/checklists/mac.md), [Windows](kit/checklists/windows.md) o [Linux](kit/checklists/linux.md) (las listas están en portugués).
+Descárgalo en [magnitude.dev/download](https://magnitude.dev/download) y sigue la lista de tu sistema (en portugués): [Mac](kit/checklists/mac.md), [Windows](kit/checklists/windows.md) o [Linux](kit/checklists/linux.md).
 
-Comprobación, en una terminal nueva: `magnitude hardware` muestra tu máquina. La tarjeta gráfica en uso aparece como `in use`.
+Comprobación, en una terminal nueva: `magnitude hardware` muestra tu máquina. La tarjeta en uso aparece como `in use`.
 
 ### Paso 4: elegir y descargar el modelo 🧠
 
@@ -85,14 +85,18 @@ Comprobación: `magnitude models list` muestra el modelo.
 
 Haz en **Chat** la misma pregunta que haces en tu trabajo. Abre **Settings → Usage** y anota la velocidad.
 
-Comprobación: tienes la velocidad real junto a la estimación de la aplicación.
+Comprobación: tienes la velocidad real al lado de la estimación de la aplicación.
 
 ### Paso 6: copiar la configuración y conectar 🤖 🧠
 
 Sigue [CONECTAR.md](kit/CONECTAR.md) (en portugués), en este orden: copia, conexión, comando.
 
+Ejecuta solo la línea de la herramienta que vas a conectar:
+
 ```sh
 python3 kit/copia_config.py guardar claude-code
+python3 kit/copia_config.py guardar codex
+python3 kit/copia_config.py guardar hermes
 ```
 
 Comprobación: aparece `Cópia guardada em` (copia guardada en).
@@ -103,24 +107,26 @@ Pedido para tu IA:
 
 Comprobación final: la herramienta responde con el modelo local.
 
-### Paso 7: probar la vuelta atrás 🧠
+### Paso 7: probar la vuelta 🧠
 
 Haz clic en **Disconnect**, cierra Magnitude y abre la herramienta.
 
-Comprobación: responde sin Magnitude. Si no responde, recupera la copia:
+Comprobación: responde sin Magnitude. Si no responde, recupera la copia. Ejecuta solo la línea de la herramienta que conectaste:
 
 ```sh
 python3 kit/copia_config.py voltar claude-code
+python3 kit/copia_config.py voltar codex
+python3 kit/copia_config.py voltar hermes
 ```
 
 ## 5. Uso continuo
 
-- No hay programación automática. Magnitude debe seguir abierto mientras la herramienta esté conectada.
+- No hay programación de tareas. Magnitude debe seguir abierto mientras la herramienta esté conectada.
 - Estado: `magnitude status` o **Settings → General → Status**.
 - Registros: `~/.magnitude/logs` (en Windows, `%USERPROFILE%\.magnitude\logs`).
 - Fija la versión que funcionó en **Settings → About**.
 
-## 6. Cuando algo sale mal
+## 6. Cuando algo falle
 
 | Lo que aparece | Qué hacer |
 |---|---|

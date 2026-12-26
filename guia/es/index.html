@@ -623,10 +623,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Encuentra la línea más parecida a tu equipo</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Ejecuta el lector del kit y explícame el resultado.”</p></div><div><h5>Aparece</h5><p><code>Máquina mais próxima:</code> (equipo más parecido) y, en cada modelo, la velocidad y <code>cabe</code> o <code>faltam</code> (faltan) en el disco.</p></div><div><h5>Si algo sale mal</h5><p><code>Não há máquina parecida na tabela</code> (no hay equipo parecido): mira en la pregunta 2 qué recomienda el programa.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Ejecuta el lector del kit y explícame el resultado.”</p></div><div><h5>Aparece</h5><p><code>Máquina mais próxima:</code> (equipo más parecido) y, en cada modelo, la velocidad y <code>cabe</code> (hay espacio) o <code>faltam</code> (faltan) en el disco.</p></div><div><h5>Si algo sale mal</h5><p><code>Não há máquina parecida na tabela</code> (no hay equipo parecido): mira en la pregunta 2 qué recomienda el programa.</p></div></li>
 </ol><div class="quiz"><h4>Comprueba si quedó claro</h4>
-<p>Bia tiene una RTX 3060 de 12 GB, 32 GB de RAM y disco libre. Quiere Qwen 3.8 Flash Next, un modelo MoE de 66 GB. ¿Qué puede esperar?</p>
-<div class="ops"><button type="button" data-q="Sí abre. Es MoE: lo que no cabe en la tarjeta ni en la RAM sale del SSD.">No abre de ninguna manera</button><button type="button" data-q="ok|Correcto. Los creadores midieron 28 tokens por segundo en ese equipo. En una RTX 5090, 179.">Funciona, pero más lento</button><button type="button" data-q="No. Compara las dos en el cuadro: 28 contra 179.">Va igual que en la RTX 5090</button></div>
+<p>Bia tiene una RTX 3060 de 12 GB, 32 GB de RAM y 100 GB libres en el SSD. Ella quiere el Qwen 3.8 Flash Next, un modelo MoE de 66 GB. ¿Qué puede esperar?</p>
+<div class="ops"><button type="button" data-q="Sí abre. Es MoE: lo que no cabe en la tarjeta ni en la RAM sale del SSD.">No abre de ninguna manera</button><button type="button" data-q="ok|Correcto. En un PC así, los creadores midieron 28 tokens por segundo. En el de la RTX 5090, 179.">Funciona, pero más lento</button><button type="button" data-q="No. Compara las dos en el cuadro: 28 contra 179.">Va igual que en la RTX 5090</button></div>
 <p class="dito" aria-live="polite"></p></div><div class="fundo"><h4>Más a fondo</h4>
 <details><summary>¿Cómo puede funcionar un modelo más grande que la tarjeta?</summary><p>Tiene que ser de tipo MoE: dividido en partes llamadas especialistas. Según el proyecto, solo cerca del 5% de ellas trabajan en cada token. La tarjeta guarda la base y los especialistas más usados. La RAM guarda los siguientes. El SSD guarda el resto. El programa prevé cuáles vendrán y los busca antes.</p></details>
 <details><summary>¿Y si el modelo no es de ese tipo?</summary><p>Un modelo denso usa todas sus partes todo el tiempo y no funciona por pisos. Tiene que caber en la memoria de la tarjeta, o en la de la Mac.</p></details>
@@ -758,7 +758,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <section id="custos"><div class="wrap">
 <p class="kicker">Cuánto cuesta</p>
 <h2>El programa es gratis. La computadora y la luz son tuyas.</h2>
-<p class="sub">La guía, el kit y Magnitude son gratis, y el modelo local no cobra por pregunta. Necesitas tener la computadora, espacio en el disco e internet para descargar, y pagas la electricidad. Solo gasta tu plan lo que le pidas a una IA por suscripción.</p>
+<p class="sub">La guía, el kit y Magnitude son gratis, y el modelo local no cobra por pregunta. Necesitas tener la computadora, espacio en el disco e internet para descargar, y pagas la electricidad. Solo gastas la cuota de tu plan cuando usas una IA por suscripción.</p>
 <div class="tres-c">
 <div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Opcional. Claude Code o Codex puede explicarte el kit y ejecutar el lector. Eso gasta la cuota, el límite de uso de tu plan.</p></div>
 <div class="bloco"><h3>⚙️ Programa en tu equipo</h3><p class="mut">El lector del kit, Magnitude y el modelo local funcionan en tu computadora. No gastan cuota, solo electricidad.</p></div>

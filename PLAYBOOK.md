@@ -89,8 +89,12 @@ Conferência: você tem a velocidade real ao lado da estimativa do aplicativo.
 
 Siga o [CONECTAR.md](kit/CONECTAR.md), nesta ordem: cópia, conexão, comando.
 
+Rode só a linha da ferramenta que você vai conectar:
+
 ```sh
 python3 kit/copia_config.py guardar claude-code
+python3 kit/copia_config.py guardar codex
+python3 kit/copia_config.py guardar hermes
 ```
 
 Conferência: aparece `Cópia guardada em`.
@@ -105,10 +109,12 @@ Conferência final: a ferramenta responde com o modelo local.
 
 Clique em **Disconnect**, feche o Magnitude e abra a ferramenta.
 
-Conferência: ela responde sem o Magnitude. Se não responder, traga a cópia de volta:
+Conferência: ela responde sem o Magnitude. Se não responder, traga a cópia de volta. Rode só a linha da ferramenta que você conectou:
 
 ```sh
 python3 kit/copia_config.py voltar claude-code
+python3 kit/copia_config.py voltar codex
+python3 kit/copia_config.py voltar hermes
 ```
 
 ## 5. Uso contínuo

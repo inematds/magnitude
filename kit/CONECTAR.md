@@ -56,16 +56,20 @@ hermes --provider custom:magnitude --model MODEL_ID
 
 1. No Magnitude, abra **Connections** e clique em **Disconnect**.
 2. Feche e abra a ferramenta de novo.
-3. Veja se algo ficou diferente. Este comando só lê e não mostra o conteúdo:
+3. Veja se algo ficou diferente. Rode só a linha da ferramenta que você conectou. O comando só lê e não mostra o conteúdo:
 
 ```sh
 python3 kit/copia_config.py comparar claude-code
+python3 kit/copia_config.py comparar codex
+python3 kit/copia_config.py comparar hermes
 ```
 
-4. Ficou diferente e a ferramenta não funciona? Traga a cópia de volta:
+4. Ficou diferente e a ferramenta não funciona? Traga a cópia de volta, também só com a linha dela:
 
 ```sh
 python3 kit/copia_config.py voltar claude-code
+python3 kit/copia_config.py voltar codex
+python3 kit/copia_config.py voltar hermes
 ```
 
 O que estava no lugar vai para uma pasta `depois-do-magnitude-…`. Nada é apagado. Se você mudou outra configuração depois da cópia, ela estará nessa pasta.

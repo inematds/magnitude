@@ -26,6 +26,6 @@ Da documentação oficial, lida em 26/12/2026. **Nós não fizemos esta instala�
 
 ## Se quiser tirar
 
-- [ ] 1º: **Connections → Disconnect** em cada ferramenta ligada. Depois, confira com `copia_config.py comparar`.
+- [ ] 1º: **Connections → Disconnect** em cada ferramenta ligada. Depois, confira cada uma: `python3 kit/copia_config.py comparar claude-code` (ou `codex`, ou `hermes`). Ficou diferente? Veja [como voltar](../CONECTAR.md#4-como-voltar).
 - [ ] 2º: apague os modelos no aplicativo, em **Models → ⋯ → Delete**. Sem isso, eles continuam em `~/.magnitude` e ocupam dezenas de gigabytes.
 - [ ] 3º: Remova o Magnitude pelo gerenciador de programas do sistema.

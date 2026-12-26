@@ -2,19 +2,19 @@
 
 Guide: https://inematds.github.io/magnitude/guia/en/ · Who does it: 🧠 you · ⚙️ program · 🤖 Claude Code or Codex
 
-## 1. What you will build
+## 1. What you are going to build
 
-A computer that runs a large AI model and hands it to Claude Code, Codex or Hermes. You keep a copy of the old settings so you can go back.
-
-```text
-kit reader → table → install → download model → measure → copy settings → connect
-                                                                ↑            |
-                                                                └─ go back ──┘
-```
-
-**What we ran:** steps 1 and 2, on Linux ARM64, on 12/26/2026. **What we did not run:** steps 3 to 7, which install and use Magnitude. They follow the official documentation from the same date.
+A computer that runs a large AI model and serves it to Claude Code, Codex or Hermes, with a copy of the old configuration to go back to.
 
 The kit is in Portuguese.
+
+```text
+kit reader → table → install → download model → measure → copy configuration → connect
+                                                                    ↑                 |
+                                                                    └──── go back ────┘
+```
+
+**What we ran:** steps 1 and 2, on Linux ARM64, on December 26, 2026. **What we did not run:** steps 3 to 7, which install and use Magnitude. They follow the official documentation from the same date.
 
 ## 2. Before you start
 
@@ -30,13 +30,13 @@ magnitude/
 ├── kit/
 │   ├── qual_maquina.py      reads the machine and finds the table row
 │   ├── maquinas.json        the table numbers, used by the reader
-│   ├── copia_config.py     saves the settings, compares and restores them
-│   ├── TABELA.md            the same numbers, for reading
-│   ├── CONECTAR.md          copy, connection and going back
-│   ├── DICAS.md             15 tips
-│   ├── checklists/          mac.md, windows.md, linux.md
+│   ├── copia_config.py      saves the configuration, compares it and brings it back
+│   ├── TABELA.md            the same numbers, for reading (in Portuguese)
+│   ├── CONECTAR.md          copy, connection and going back (in Portuguese)
+│   ├── DICAS.md             15 tips (in Portuguese)
+│   ├── checklists/          mac.md, windows.md, linux.md (in Portuguese)
 │   └── testes/              script tests
-├── FATOS.md                 numbers with source and date
+├── FATOS.md                 numbers with source and date (in Portuguese)
 └── guia/                    the page
 ```
 
@@ -66,13 +66,13 @@ Request for your AI:
 
 ### Step 3: install Magnitude 🧠
 
-Download it at [magnitude.dev/download](https://magnitude.dev/download) and follow the list for your system: [Mac](kit/checklists/mac.md) (in Portuguese), [Windows](kit/checklists/windows.md) (in Portuguese) or [Linux](kit/checklists/linux.md) (in Portuguese).
+Download it at [magnitude.dev/download](https://magnitude.dev/download) and follow the checklist for your system: [Mac](kit/checklists/mac.md), [Windows](kit/checklists/windows.md) or [Linux](kit/checklists/linux.md) (all three in Portuguese).
 
 Check, in a new terminal: `magnitude hardware` lists your machine. The graphics card in use shows as `in use`.
 
 ### Step 4: choose and download the model 🧠
 
-In the app, pick one of the recommended models and click **Download**. From the terminal:
+In the app, choose one of the recommended models and click **Download**. From the terminal:
 
 ```sh
 magnitude models recommend
@@ -87,12 +87,16 @@ In **Chat**, ask the same question you ask in your work. Open **Settings → Usa
 
 Check: you have the real speed next to the app's estimate.
 
-### Step 6: copy the settings and connect 🤖 🧠
+### Step 6: copy the configuration and connect 🤖 🧠
 
 Follow [CONECTAR.md](kit/CONECTAR.md) (in Portuguese), in this order: copy, connection, command.
 
+Run only the line for the tool you are going to connect:
+
 ```sh
 python3 kit/copia_config.py guardar claude-code
+python3 kit/copia_config.py guardar codex
+python3 kit/copia_config.py guardar hermes
 ```
 
 Check: you see `Cópia guardada em` (Copy saved in).
@@ -107,15 +111,17 @@ Final check: the tool answers with the local model.
 
 Click **Disconnect**, close Magnitude and open the tool.
 
-Check: it answers without Magnitude. If it does not answer, restore the copy:
+Check: it answers without Magnitude. If it does not answer, bring the copy back. Run only the line for the tool you connected:
 
 ```sh
 python3 kit/copia_config.py voltar claude-code
+python3 kit/copia_config.py voltar codex
+python3 kit/copia_config.py voltar hermes
 ```
 
-## 5. Everyday use
+## 5. Ongoing use
 
-- There is no scheduling. Magnitude must stay open while the tool is connected.
+- There is no scheduling. Magnitude needs to stay open while the tool is connected.
 - Status: `magnitude status` or **Settings → General → Status**.
 - Logs: `~/.magnitude/logs` (on Windows, `%USERPROFILE%\.magnitude\logs`).
 - Pin the version that worked in **Settings → About**.
@@ -125,7 +131,7 @@ python3 kit/copia_config.py voltar claude-code
 | What you see | What to do |
 |---|---|
 | `Valor inválido:` (Invalid value) in the reader | use numbers in GB, greater than zero |
-| `Não consegui ler a RAM` (I could not read the RAM) | provide it with `--ram` |
+| `Não consegui ler a RAM` (I could not read the RAM) | enter it with `--ram` |
 | The `magnitude` command does not exist | open a new terminal; on Mac, open the app once |
 | The model does not load | close heavy programs or choose fewer bits |
 | The tool does not see the model | `magnitude connections sync` and reopen the tool |
@@ -133,5 +139,5 @@ python3 kit/copia_config.py voltar claude-code
 
 ## 7. Next steps
 
-- Compare it with [Strata](https://inematds.github.io/strata-no-seu-pc/guia/en/), using the same model and the same questions.
-- Did the creators' table change? Update `kit/maquinas.json` and `kit/TABELA.md` and run the tests. They fail if the two become different.
+- Compare it with [Strata](https://inematds.github.io/strata-no-seu-pc/guia/en/), with the same model and the same questions.
+- Did the creators' table change? Update `kit/maquinas.json` and `kit/TABELA.md` (in Portuguese) and run the tests. They fail if the two are different.

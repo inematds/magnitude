@@ -56,7 +56,7 @@ Este kit serve para você escolher, instalar e ligar uma IA grande no seu comput
 4. ⚙️ **Baixar e testar:** o Magnitude recomenda modelos. Escolha um, clique em **Download** e faça uma pergunta em **Chat**.
 5. 🧠 **Medir:** veja a velocidade real em **Settings → Usage**.
 6. ⚙️ 🧠 **Copiar a configuração e conectar:** `python3 kit/copia_config.py guardar claude-code` (ou `codex`, `hermes`) e depois o [CONECTAR.md](kit/CONECTAR.md).
-7. 🧠 **Voltar, se quiser:** **Disconnect**, reabrir a ferramenta e `python3 kit/copia_config.py comparar claude-code`. Se preciso, `voltar` no lugar de `comparar`.
+7. 🧠 **Voltar, se quiser:** **Disconnect**, reabrir a ferramenta e `python3 kit/copia_config.py comparar claude-code` (ou `codex`, `hermes`: a ferramenta que você conectou). Se preciso, `voltar` no lugar de `comparar`.
 
 ## Instalação técnica
 
