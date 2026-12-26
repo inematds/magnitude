@@ -1,0 +1,20 @@
+{
+  "fonte": "https://magnitude.dev/benchmarks",
+  "lido_em": "2026-12-26",
+  "aviso": "medição dos criadores do Magnitude, não nossa",
+  "modelos": [
+    {"id": "qwen4", "nome": "Qwen4 35B-A3B", "formato": "NVFP4 (4 bits)", "bench_gb": 44, "disco_gb": 44, "medido_na": "0.3.20"},
+    {"id": "mistral", "nome": "Mistral 5 Nano 95B", "formato": "2 bits", "bench_gb": 30, "disco_gb": 33.1, "medido_na": "0.3.40"},
+    {"id": "qwen38", "nome": "Qwen 3.8 Flash Next 180B", "formato": "2 bits", "bench_gb": 66, "disco_gb": 70.1, "medido_na": "0.3.20"},
+    {"id": "deepseek", "nome": "DeepSeek V4.1 Flash 552B", "formato": "2 bits", "bench_gb": 249, "disco_gb": 258, "medido_na": "0.3.20"}
+  ],
+  "maquinas": [
+    {"nome": "RTX 3060 12 GB + 32 GB de RAM", "tipo": "placa", "vram": 12, "ram": 32, "tok_s": [77, 38, 28, 6]},
+    {"nome": "RTX 3090 24 GB + 64 GB de RAM", "tipo": "placa", "vram": 24, "ram": 64, "tok_s": [277, 97, 79, 15]},
+    {"nome": "RTX 5090 32 GB + 64 GB de RAM", "tipo": "placa", "vram": 32, "ram": 64, "tok_s": [710, 270, 179, 31]},
+    {"nome": "Mac mini M2 Pro 32 GB", "tipo": "mac", "vram": 0, "ram": 32, "tok_s": [49, 20, 24, 4]},
+    {"nome": "Mac mini M4 Pro 48 GB", "tipo": "mac", "vram": 0, "ram": 48, "tok_s": [96, 41, 53, 6]},
+    {"nome": "Mac mini M5 Pro 48 GB", "tipo": "mac", "vram": 0, "ram": 48, "tok_s": [99, 54, 56, 13]},
+    {"nome": "DGX Spark 128 GB", "tipo": "spark", "vram": 0, "ram": 128, "tok_s": [162, 76, 93, 46]}
+  ]
+}
